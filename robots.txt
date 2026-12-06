@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jaygoneelz.github.io/jobs-dashboard/sitemap.xml
