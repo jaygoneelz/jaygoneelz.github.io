@@ -80,6 +80,12 @@
   input,textarea{-webkit-tap-highlight-color:transparent;}
   ::selection{background:var(--accent); color:#fff;}
   [hidden]{display:none!important;}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+  .skip-link{position:absolute; left:12px; top:-60px; z-index:300; background:var(--accent); color:var(--accent-ink); font-family:"Space Mono",monospace; font-size:.78rem; padding:10px 14px; text-decoration:none; transition:top .15s ease;}
+  .skip-link:focus{top:12px;}
+  .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;}
+  section[id], .resume-block[id]{scroll-margin-top:80px;}
+  body.modal-open{overflow:hidden;}
   .wrap{max-width:1180px; margin-inline:auto; padding-inline:max(24px, env(safe-area-inset-left,0px)) max(24px, env(safe-area-inset-right,0px));}
   .mono{font-family:"Space Mono",monospace;}
   .cursor{display:inline-block; width:.5em; height:1em; background:var(--accent); margin-left:6px; vertical-align:-2px; animation:blink 1.1s steps(1) infinite;}
@@ -114,9 +120,9 @@
 
   .mobile-menu{
     position:fixed; inset:0; background:var(--bg); z-index:80; display:flex; flex-direction:column;
-    padding:22px 24px; transform:translateY(-100%); transition:transform .3s ease;
+    padding:22px 24px; transform:translateY(-100%); visibility:hidden; transition:transform .3s ease, visibility 0s linear .3s;
   }
-  .mobile-menu.open{transform:translateY(0);}
+  .mobile-menu.open{transform:translateY(0); visibility:visible; transition:transform .3s ease;}
   .mobile-menu .mm-top{display:flex; justify-content:space-between; align-items:center;}
   .mobile-menu .mm-close{width:34px; height:34px; border:1px solid var(--line); display:flex; align-items:center; justify-content:center;}
   .mobile-menu .mm-links{display:flex; flex-direction:column; gap:6px; margin-top:60px;}
@@ -190,6 +196,7 @@
   .tab.active:hover{color:var(--bg); border-color:var(--ink);}
   .searchwrap{display:flex; align-items:center; gap:8px; border-bottom:1px solid var(--line-strong); padding-bottom:7px; min-width:220px; flex:1 1 220px; max-width:320px;}
   .searchwrap svg{flex:none; color:var(--ink-3);}
+  .searchwrap:focus-within{border-bottom-color:var(--accent);}
   .searchwrap input{border:none; background:none; outline:none; font-family:"Space Mono",monospace; font-size:.84rem; color:var(--ink); width:100%;}
   .searchwrap input::placeholder{color:var(--ink-3);}
   @media (max-width:780px){ .searchwrap input{font-size:16px;} }
@@ -350,7 +357,7 @@
   .modal-media iframe{width:100%; height:100%; border:0; display:block;}
   .modal-media .plate{width:100%; height:100%; display:flex; align-items:center; justify-content:center; background-image:repeating-linear-gradient(135deg, transparent 0px, transparent 11px, var(--line) 11px, var(--line) 12px);}
   .modal-media .plate .picon{color:var(--ink-2);}
-  .modal-media.playable{aspect-ratio:3/4; max-height:78vh;}
+  .modal-media.playable{aspect-ratio:3/4; max-height:78vh; margin-inline:auto;}
   @media (max-width:640px){ .modal-media.playable{aspect-ratio:9/14;} }
   .modal-extra-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:8px;}
   @media (max-width:560px){ .modal-extra-grid{grid-template-columns:1fr;} }
@@ -385,6 +392,14 @@
   .cursor-tag{position:fixed; left:0; top:0; z-index:9999; pointer-events:none; transform:translate(-999px,-999px); font-family:"Space Mono",monospace; font-size:.66rem; text-transform:uppercase; letter-spacing:.05em; color:var(--accent-ink); background:var(--accent); padding:4px 8px; opacity:0; transition:opacity .15s ease, transform .05s linear; white-space:nowrap;}
   .cursor-tag.show{opacity:1;}
   @media (pointer:coarse){ .cursor-tag{display:none !important;} }
+  @media (pointer:coarse){
+    .burger, .mobile-menu .mm-close{width:44px; height:44px;}
+    .modal-close{width:40px; height:40px;}
+    .tab{min-height:40px;}
+  }
+  .modal-play{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; width:100%; height:100%; background:var(--bg-3); font-family:"Space Mono",monospace; font-size:.8rem; text-transform:uppercase; letter-spacing:.05em; color:var(--ink);}
+  .modal-play span{border:1px solid var(--line-strong); padding:12px 18px;}
+  .modal-play:hover span{border-color:var(--accent); color:var(--accent);}
   @media (prefers-reduced-motion:reduce){ .cursor-tag{transition:opacity .15s ease;} }
 
   /* title scramble */
@@ -468,6 +483,7 @@
 </head>
 <body>
 
+<a class="skip-link" href="#work">Skip to projects</a>
 <div id="scrollbar"></div>
 <div id="scanlines"></div>
 <div class="wrap">
@@ -479,18 +495,18 @@
         <a href="#resume">Resume</a>
         <a href="#skills">Skill Set</a>
         <a href="#contact">Contact</a>
-        <button class="theme-toggle" id="themeToggle" type="button">[ DARK ]</button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">[ DARK ]</button>
       </div>
-      <button class="burger" id="burgerBtn" aria-label="Menu">
+      <button class="burger" id="burgerBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg>
       </button>
     </div>
   </nav>
 
-  <div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Site menu">
     <div class="mm-top">
       <span class="brand"><span class="sq"></span>JAY.DEV</span>
-      <button class="mm-close" id="mmClose" aria-label="Close">✕</button>
+      <button class="mm-close" id="mmClose" type="button" aria-label="Close menu">✕</button>
     </div>
     <div class="mm-links">
       <a href="#work">Work</a>
@@ -498,7 +514,7 @@
       <a href="#skills">Skill Set</a>
       <a href="#contact">Contact</a>
     </div>
-    <button class="theme-toggle mm-theme" id="themeToggleMobile" type="button">[ DARK ]</button>
+    <button class="theme-toggle mm-theme" id="themeToggleMobile" type="button" aria-label="Switch colour theme">[ DARK ]</button>
   </div>
 
   <section class="hero" id="top">
@@ -509,7 +525,7 @@
           <div class="eyebrow-mono"><span class="sq"></span>Game Developer · London</div>
           <p class="hero-name"><img class="hero-avatar" src="images/avatar-hero.png" alt="Pixel-art avatar of Jay" width="44" height="44" loading="eager">Jaygovindhan Neelanarayanan <span class="hero-name-tag">— goes by Jay</span></p>
           <h1 id="heroH1" style="visibility:hidden">I build the systems behind games that feel <span class="accent-tag">alive</span><span class="cursor"></span></h1>
-          <p class="hero-bio">Game designer turned gameplay programmer. Three years in commercial mobile games, with credits on four shipped titles (two past a million downloads). Now I write C++17/OpenGL games, Unity 6 combat systems and editor tooling, and the data-driven architecture underneath them.</p>
+          <p class="hero-bio">Game designer turned gameplay programmer. Three years in commercial mobile games, with credits on four shipped titles (two past a million downloads). Now I write C++17/OpenGL games, Unity combat systems and editor tooling, and the data-driven architecture underneath them.</p>
           <div class="hero-ctas">
             <a href="#work" class="btn btn-solid"><span>See the work ↓</span><span class="btn-prompt">&gt; see_the_work<span class="cur"></span></span></a>
             <a href="#contact" class="btn btn-ghost"><span>Get in touch</span><span class="btn-prompt">&gt; get_in_touch<span class="cur"></span></span></a>
@@ -523,7 +539,7 @@
           <div class="hstat">&nbsp;&nbsp;<span class="json-key">"shipped_title_credits"</span>: <span class="json-val count-up" data-count="4">0</span><span class="json-line">,</span></div>
           <div class="hstat">&nbsp;&nbsp;<span class="json-key">"titles_past_1M_downloads"</span>: <span class="json-val count-up" data-count="2">0</span><span class="json-line">,</span></div>
           <div class="hstat">&nbsp;&nbsp;<span class="json-key">"portfolio_builds"</span>: <span class="json-val count-up" id="buildCount" data-count="9">0</span><span class="json-line">,</span></div>
-          <div class="hstat">&nbsp;&nbsp;<span class="json-key">"program"</span>: <span class="json-val">"MSc Games Tech &amp; VR '26"</span><span class="json-line">,</span></div>
+          <div class="hstat">&nbsp;&nbsp;<span class="json-key">"program"</span>: <span class="json-val">"MSc Games Tech &amp; VR · Merit"</span><span class="json-line">,</span></div>
           <div class="hstat">&nbsp;&nbsp;<span class="json-key">"currently"</span>: <span class="json-val">"open to gameplay roles"</span><span class="json-line">,</span></div>
           <div class="hstat">&nbsp;&nbsp;<span class="json-key">"location"</span>: <span class="json-val">"London / Remote"</span></div>
           <div class="json-line">}<span class="cursor"></span></div>
@@ -547,11 +563,12 @@
     <div class="controls">
       <div class="tabs" id="catTabs"></div>
       <div class="searchwrap">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="5.2"/><path d="M11 11 15 15" stroke-linecap="round"/></svg>
-        <input id="searchInput" type="text" placeholder="Search projects, tags…" autocomplete="off">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5.2"/><path d="M11 11 15 15" stroke-linecap="round"/></svg>
+        <label for="searchInput" class="sr-only">Search projects</label>
+        <input id="searchInput" type="search" placeholder="Search projects, tags…" autocomplete="off">
       </div>
     </div>
-    <div class="count" id="resultCount"></div>
+    <div class="count" id="resultCount" aria-live="polite"></div>
     <div class="proj-list" id="projList"></div>
   </section>
 
@@ -569,7 +586,7 @@
     <div class="resume-doc">
       <div class="resume-block">
         <h3 class="resume-h">Professional Summary</h3>
-        <p class="resume-summary">Game designer turned gameplay programmer. I spent three years in commercial mobile games, leading design on RADDX Racing Metaverse (1M+ downloads) and Hurley Super Surfer, then doing development and technical art on a client mobile title at OFGA Multimedia. I now build C++17/OpenGL games, Unity 6 gameplay systems and editor tooling. MSc Computer Games Technology with VR, City St George's, University of London.</p>
+        <p class="resume-summary">Game designer turned gameplay programmer. I spent three years in commercial mobile games, leading design on RADDX Racing Metaverse (1M+ downloads) and Hurley Super Surfer, then doing development and technical art on a client mobile title at OFGA Multimedia. I now build C++17/OpenGL games, Unity gameplay systems and editor tooling. MSc Computer Games Technology with VR, City St George's, University of London.</p>
       </div>
 
       <div class="resume-block" id="skills" data-reveal style="scroll-margin-top:96px;">
@@ -641,57 +658,36 @@
     <div class="win resume-doc-win">
     <div class="win-body">
     <div class="resume-doc">
-      <div class="resume-block">
-        <h3 class="resume-h">Professional Summary</h3>
-        <p class="resume-summary">Game developer with three-plus years of commercial mobile experience, including design work and NFT-economy architecture for a title that passed one million downloads. Now expanding into general engineering across C++ systems programming, Unity architecture, VR design, and full-stack web development: a physics-driven platformer in C++, plus a reusable Unity combat framework with custom editor tooling and a self-built Progressive Web App with real-world map routing. Handles the full pipeline: design, implementation, cross-functional delivery, and iterative live-game development. Completing an MSc in Computer Games Technology with VR at City St George's, University of London, and uses AI coding tools, Claude Code and Copilot, daily.</p>
-      </div>
-
-      <div class="resume-block" data-reveal style="scroll-margin-top:96px;">
-        <h3 class="resume-h">Key Skills</h3>
-        <div class="resume-skills">
-          <div class="resume-skill-row"><span class="rs-label">Languages</span><span class="rs-val">C/C++ (C++17), C#, Python, JavaScript, TypeScript</span></div>
-          <div class="resume-skill-row"><span class="rs-label">Game Development</span><span class="rs-val">Unity 6 LTS (URP, Render Graph API), Unreal Engine 4/5, MonoGame/XNA, OpenGL/GLSL, Cinemachine, and VR development (Meta Quest 2), with production experience across mobile, desktop, and VR</span></div>
-          <div class="resume-skill-row"><span class="rs-label">Systems &amp; Architecture</span><span class="rs-val">FSM design, event-driven and observer systems, ScriptableObject architecture, service locator pattern, object pooling, resource management, data-driven JSON configuration, separation of concerns</span></div>
-          <div class="resume-skill-row"><span class="rs-label">Mobile &amp; Performance</span><span class="rs-val">Android and iOS game delivery, frame-rate optimisation, GPU profiling, performance budget management, real-time rendering</span></div>
-          <div class="resume-skill-row"><span class="rs-label">Web &amp; PWA</span><span class="rs-val">Progressive Web Apps, service workers, Web App Manifest, TWA and PWABuilder packaging, Leaflet.js, OSRM routing API, WebAudio API, localStorage persistence</span></div>
-          <div class="resume-skill-row"><span class="rs-label">Monetisation &amp; Live Ops</span><span class="rs-val">IAP system design, monetisation mechanics, offer and progression systems, NFT and token economy design, A/B test-informed iteration, player behaviour research</span></div>
-          <div class="resume-skill-row"><span class="rs-label">Testing &amp; Quality</span><span class="rs-val">Unit and integration testing, code review, controlled experiment design, quantitative evaluation</span></div>
-          <div class="resume-skill-row"><span class="rs-label">AI &amp; Generative AI</span><span class="rs-val">Daily use of Claude Code and Copilot for code generation, debugging, and review; applied generative AI tooling in production workflow</span></div>
-          <div class="resume-skill-row"><span class="rs-label">Tools</span><span class="rs-val">Git and GitHub, Visual Studio, Bullet Physics, FMOD Core, Assimp, FreeType, GLM, GLFW, Autodesk Maya, Blender 3D, Adobe Photoshop, Adobe Illustrator, Adobe After Effects, Adobe Premiere Pro, ImGui, TextMesh Pro</span></div>
-          <div class="resume-skill-row"><span class="rs-label">Languages Spoken</span><span class="rs-val">English (Native), Tamil (Native), Hindi (Limited Working), Arabic (Elementary), French (Elementary), Portuguese (Elementary)</span></div>
-        </div>
-      </div>
-
       <div class="resume-block" data-reveal>
-        <h3 class="resume-h">Work Experience</h3>
+        <h3 class="resume-h">Work Experience, In Detail</h3>
         <div class="resume-item">
           <div class="resume-item-head"><span>Computer Games Designer (Freelance, Hourly)</span><span class="resume-date">Jul 2026 – Present</span></div>
           <div class="resume-item-sub">ALPHA2 Solutions &amp; Software Limited · London</div>
-          <ul class="resume-bullets"><li>Delivered game design work across multiple concurrent client projects, measured by consistent hourly engagement since Jul 2026, by scoping and adapting each engagement to the itinerary and brief supplied per project.</li></ul>
+          <ul class="resume-bullets"><li>Game design for several client projects running in parallel, each scoped to the brief and itinerary the client supplies.</li></ul>
         </div>
         <div class="resume-item">
           <div class="resume-item-head"><span>Developer &amp; Technical Artist</span><span class="resume-date">Nov 2022 – Aug 2024</span></div>
           <div class="resume-item-sub">OFGA Multimedia · Remote</div>
           <ul class="resume-bullets">
-            <li>Shipped a commercial client mobile title to Android and iOS, measured by sustained post-launch operational stability, by contributing to game logic, performance-critical rendering systems, and asset pipelines within a live production codebase.</li>
-            <li>Maintained consistent performance and release stability, measured by a stable product across development, integration, testing, and post-launch maintenance, by working within a small, agile cross-functional team.</li>
-            <li>Broadened technical range across a multi-discipline studio, measured by direct exposure to games, web, mobile app, and AI-integration projects, by contributing development and technical art support across the studio's wider portfolio.</li>
-            <li>Bridged engineering and technical art on live features, measured by shipped visual features integrated under commercial release pressure, by producing self-authored assets and coordinating runtime behaviour directly with programmers.</li>
+            <li>Shipped a commercial client mobile title to Android and iOS, working on game logic, performance-critical rendering and the asset pipeline in a live production codebase.</li>
+            <li>Kept the build stable from development through integration, testing and post-launch maintenance as part of a small cross-functional team.</li>
+            <li>Bridged engineering and technical art: authored assets and worked out their runtime behaviour directly with programmers, under release pressure.</li>
+            <li>Supported the studio's wider portfolio of games, web, mobile app and AI-integration projects with development and technical art.</li>
           </ul>
         </div>
         <div class="resume-item">
           <div class="resume-item-head"><span>Game Designer</span><span class="resume-date">Jun 2021 – Oct 2022</span></div>
           <div class="resume-item-sub">ChennaiGames Studio · Chennai, India</div>
           <ul class="resume-bullets">
-            <li>Led design on two commercial mobile titles (RADDX Racing Metaverse, Hurley Super Surfer), measured by RADDX surpassing 1M+ downloads, by owning game design documentation, monetisation mechanics, player behaviour research, and product architecture across both titles.</li>
-            <li>Designed RADDX's blockchain-based NFT vehicle economy, measured by a 30,103-car supply spread across a 6-tier rarity system, by defining distinct top speed, acceleration, handling, and braking stats per tier.</li>
-            <li>Built RADDX's core progression loop, measured by a 30-level car upgrade path fed by 6 distinct earning channels, by designing a dual-currency system (RC and JT Points) with a position-based blueprint-card drop-rate curve.</li>
-            <li>Designed RADDX's virtual real-estate layer, measured by 500 digital land parcels and 500 digital buildings across 4 rarity tiers spread over 10 tracks, by defining category splits and building-type allocations for the metaverse economy.</li>
-            <li>Authored RADDX's public-facing litepaper, measured by full investor- and community-facing coverage of the game's economic and gameplay systems, by documenting currencies, NFT tiers, powerups, game modes, XP curve, and roadmap.</li>
-            <li>Built out the world and cast for an unreleased FPS/TPS battle royale (POR: Players on Retaliation), measured by a full set of playable environments and character designs feeding its customisation system, by producing level maps, character sketches, and character asset designs. See <a href="https://www.artstation.com/jay6900" target="_blank" rel="noopener" style="text-decoration:underline; text-underline-offset:3px;">ArtStation</a>.</li>
-            <li>Contributed art and asset work to MR RACER: Premium Racing Game, measured by 1M+ downloads and a 4.2-star rating across 12,000 reviews, by producing car and environment assets across the game's 5 locations and its car customisation system (paints, wheels, name boards).</li>
-            <li>Improved monetisation and engagement, measured by IAP systems and offer structures implemented by engineering teams, by designing progression-linked offer structures and engagement loops iterated on live player behaviour data.</li>
-            <li>Delivered under tight commercial release cycles, measured by a successful cross-team shipping cadence, by coordinating delivery across programmers, artists, and QA.</li>
+            <li>Led design on two commercial mobile titles, RADDX Racing Metaverse (1M+ downloads) and Hurley Super Surfer, owning design documentation, monetisation, player research and product architecture.</li>
+            <li>Designed RADDX's NFT vehicle economy: 30,103 cars across 6 rarity tiers, each tier with its own top speed, acceleration, handling and braking.</li>
+            <li>Built RADDX's progression loop: a 30-level upgrade path fed by 6 earning channels, a dual currency (RC and JT Points) and a position-based blueprint-card drop curve.</li>
+            <li>Designed the virtual real-estate layer: 500 land parcels and 500 buildings across 4 rarity tiers and 10 tracks.</li>
+            <li>Wrote RADDX's public litepaper covering currencies, NFT tiers, power-ups, game modes, the XP curve and the roadmap.</li>
+            <li>Designed progression-linked IAP offers and engagement loops, iterated on live player data and implemented by the engineering team.</li>
+            <li>Made car and environment art for MR RACER (1M+ downloads, 4.2★ from 12,000+ reviews) across its 5 locations and car customisation (paints, wheels, name boards).</li>
+            <li>Built level maps, character sketches and character designs for an unreleased FPS/TPS battle royale, POR: Players on Retaliation (<a href="https://www.artstation.com/jay6900" target="_blank" rel="noopener" style="text-decoration:underline; text-underline-offset:3px;">ArtStation</a>).</li>
+            <li>Coordinated delivery across programmers, artists and QA on tight commercial release cycles.</li>
           </ul>
         </div>
       </div>
@@ -702,75 +698,75 @@
           <div class="resume-item-head"><span>Accessibility UI Tester — Unity Editor Extension</span><span class="resume-date">2025 – 2026</span></div>
           <div class="resume-item-sub">MSc Individual Project, City St George's · github.com/jaygoneelz/AccessibilityUITester</div>
           <ul class="resume-bullets">
-            <li>Built a Unity 6 Editor extension for real-time colour-accessibility testing, measured by a live CVD shader verified to a colour deviation of 0.0000 against reference data running at approximately 420fps, by implementing a custom URP shader simulating protanopia, deuteranopia, and tritanopia.</li>
-            <li>Delivered an automated whole-scene accessibility scanner, measured by an 8.6x performance improvement (from 4.3 seconds to 499 milliseconds per 1,000-element scan), by diagnosing and fixing an N+1 rendering regression in the JSON-exporting scan pipeline.</li>
-            <li>Validated detection accuracy through an independent evaluation, measured by a Precision of 0.92, Recall of 1.00, and F1 of 0.96 against two independently-developed Unity games, by building a labelled ground-truth benchmark and a reproducible Python scoring script.</li>
-            <li>Packaged the toolkit for public use, measured by a fully documented, one-click-importable release, by publishing an MIT-licensed Unity package with a complete unit and integration test suite.</li>
+            <li>Custom URP shader simulating protanopia, deuteranopia and tritanopia live in the Editor, matching reference data to a colour deviation of 0.0000 at about 420fps.</li>
+            <li>Whole-scene accessibility scanner with JSON export; fixing an N+1 rendering regression made it 8.6× faster (4.3s down to 499ms per 1,000 elements).</li>
+            <li>Evaluated against two independently made Unity games using a labelled ground-truth benchmark and a reproducible Python scoring script: precision 0.92, recall 1.00, F1 0.96.</li>
+            <li>Released as an MIT-licensed, one-click-import Unity package with unit and integration tests.</li>
           </ul>
         </div>
         <div class="resume-item">
           <div class="resume-item-head"><span>Forklift — Food Delivery Idle Game</span><span class="resume-date">2026</span></div>
-          <div class="resume-item-sub">Independent Game Development · jaygoneelz.github.io/forklift</div>
+          <div class="resume-item-sub">Independent Game Development · jaygoneelz.github.io/games/forklift</div>
           <ul class="resume-bullets">
-            <li>Built a full browser-based idle game from scratch, measured by a self-contained file of about 7,000 lines of HTML with zero external frameworks or build tools, by implementing 28 restaurants across 4 unlock tiers and 284 menu items with rarity tiers and cuisine mastery discounts.</li>
-            <li>Designed a dual-currency economy to drive engagement, measured by 4 built-in minigames feeding wallet income alongside daily tasks, streak rewards, and a prestige soft-reset, by centralising all tunable values into a single configuration object.</li>
-            <li>Implemented live delivery tracking with real-world routing, measured by accurate road-based delivery paths, by integrating Leaflet.js with the OSRM routing API, alongside WebAudio sound and localStorage state persistence.</li>
-            <li>Shipped the game as an installable, offline-capable app, measured by Play Store-ready packaging, by building it as a Progressive Web App with service-worker caching, a Web App Manifest, and TWA/PWABuilder packaging.</li>
+            <li>A complete browser idle game in one HTML file of about 7,000 lines with no frameworks or build tools: 28 restaurants across 4 unlock tiers and 284 menu items with rarity tiers and cuisine mastery discounts.</li>
+            <li>Dual-currency economy with 4 minigames, daily tasks, streak rewards and a prestige reset, all tuned from one central configuration object.</li>
+            <li>Live delivery tracking on real roads using Leaflet.js and the OSRM routing API, plus WebAudio sound and localStorage saves.</li>
+            <li>Installable and offline-capable as a Progressive Web App (service worker, Web App Manifest), packaged for the Play Store with TWA/PWABuilder.</li>
           </ul>
         </div>
         <div class="resume-item">
-          <div class="resume-item-head"><span>Action Combat Framework — Unity Gameplay Programming Portfolio</span><span class="resume-date">2026</span></div>
+          <div class="resume-item-head"><span>Action Combat Framework — Unity Gameplay Programming</span><span class="resume-date">2026</span></div>
           <div class="resume-item-sub">Personal Project · Unity, C#, Cinemachine · github.com/jaygoneelz/ActionCombatFramework</div>
           <ul class="resume-bullets">
-            <li>Architected a reusable combat framework for Unity, measured by a single generic FSM driving player combat, enemy AI, and UI simultaneously, by implementing transition priority, debug history, and forced-state interrupts.</li>
-            <li>Built a full player combat kit, measured by a 3-hit combo, heavy attacks, i-frame dodging, and configurable block damage reduction, by implementing input buffering and a data-driven hitbox/hurtbox damage system with per-swing duplicate-hit prevention.</li>
-            <li>Developed enemy AI sharing the player's architecture, measured by chase, attack, stagger, and death states with detection range and cooldowns, by extending the same FSM pattern used for player combat.</li>
-            <li>Improved combat feel and debuggability, measured by frame-precise hitstop, screen shake, and floating damage popups alongside three custom Editor tools, by building a dockable state-machine debugger, a Scene-view hitbox editor, and a CSV-exportable combat log.</li>
+            <li>One generic state machine drives player combat, enemy AI and UI, with transition priority, debug history and forced-state interrupts.</li>
+            <li>Player kit with a 3-hit combo, heavy attacks, i-frame dodging and configurable block damage reduction, built on input buffering and a data-driven hitbox/hurtbox system that stops duplicate hits per swing.</li>
+            <li>Enemy AI on the same state machine, with chase, attack, stagger and death states, detection range and cooldowns.</li>
+            <li>Hitstop, screen shake and damage popups for feel, plus three Editor tools: a dockable state-machine debugger, a Scene-view hitbox editor and a CSV-exportable combat log.</li>
           </ul>
         </div>
         <div class="resume-item">
           <div class="resume-item-head"><span>Drive Circuit — OpenGL Racing Game</span><span class="resume-date">2024 – 2025</span></div>
-          <div class="resume-item-sub">INM376 Computer Graphics, City St George's · C++, OpenGL 4.0, GLSL, Assimp, FreeType, GLM</div>
+          <div class="resume-item-sub">INM376 Computer Graphics, City St George's · C++, OpenGL 4.0, GLSL, Assimp, FreeType, GLM · github.com/jaygoneelz/drive-circuit</div>
           <ul class="resume-bullets">
-            <li>Built a real-time 3D racing game in C++ and OpenGL, measured by a fully closed circuit supporting 4 distinct camera modes, by generating a Catmull-Rom spline track with arc-length parameterisation and TNB-frame cameras.</li>
-            <li>Developed three custom GLSL rendering effects, measured by exponential distance fog, multi-texturing, and an animated storm shader with procedural rain and lightning, by writing and integrating custom shader passes.</li>
-            <li>Delivered a complete gameplay loop, measured by speed control, lap timing, and collision-based pickups presented through a drop-shadow HUD, by integrating custom geometry, 4 external OBJ meshes, and 40 animated lane markers.</li>
+            <li>A closed circuit generated from a Catmull-Rom spline with arc-length parameterisation, and 4 camera modes built on TNB frames.</li>
+            <li>Three custom GLSL effects: exponential distance fog, multi-texturing, and an animated storm shader with procedural rain and lightning.</li>
+            <li>Speed control, lap timing and collision-based pickups with a drop-shadow HUD, 4 imported OBJ meshes and 40 animated lane markers.</li>
           </ul>
         </div>
         <div class="resume-item">
           <div class="resume-item-head"><span>8-Bit Bounce — 3D Platformer</span><span class="resume-date">2025</span></div>
           <div class="resume-item-sub">Personal project · C++17, OpenGL, Bullet Physics, Three.js / WebGL</div>
           <ul class="resume-bullets">
-            <li>Built a single-level 3D platformer in C++ and OpenGL, measured by a full gameplay loop covering movement, jumping, moving platforms, scoring, health, and a survival timer, by extending an engine template with custom collision and HUD systems.</li>
-            <li>Implemented AI-controlled enemies and physics-driven interactions, measured by patrol, chase, and attack behaviour with realistic collision response, by integrating Bullet physics for gravity, friction, and restitution alongside FMOD spatialised audio.</li>
-            <li>Polished the game's presentation, measured by a custom skybox, textured terrain, and multiple lighting modes, by importing environment assets and adding debug wireframe and bounding-box visualisation.</li>
+            <li>A single-level 3D platformer with movement, jumping, moving platforms, scoring, health and a survival timer, built by extending an engine template with custom collision and HUD systems.</li>
+            <li>Enemies that patrol, chase and attack, with Bullet physics for gravity, friction and restitution and FMOD for spatial audio.</li>
+            <li>Custom skybox, textured terrain, multiple lighting modes, and debug wireframe and bounding-box views.</li>
           </ul>
         </div>
         <div class="resume-item">
           <div class="resume-item-head"><span>Side Scroller Shooter — 2D Side-Scrolling Shooter</span><span class="resume-date">2025</span></div>
           <div class="resume-item-sub">Personal project · C#, MonoGame, JavaScript, Canvas 2D</div>
           <ul class="resume-bullets">
-            <li>Built a complete 2D side-scrolling shooter in C# and MonoGame, measured by frame-rate-independent movement, collision detection, and persistent high scores via file I/O, by architecting an event-driven system with custom input and event managers.</li>
-            <li>Implemented clean state management, measured by dedicated menu, gameplay, and game-over screens plus FSM-driven enemy behaviour, by applying the State pattern across the game's screen flow.</li>
-            <li>Designed a scalable difficulty system, measured by enemy spawn rate and speed increasing over time with zero code changes, by driving all balance values from an external JSON configuration file.</li>
+            <li>Event-driven architecture with custom input and event managers, frame-rate-independent movement, collision detection and high scores saved to file.</li>
+            <li>Menu, gameplay and game-over screens using the State pattern, and state-machine enemy behaviour.</li>
+            <li>Difficulty that ramps spawn rate and enemy speed over time, tuned entirely from an external JSON file.</li>
           </ul>
         </div>
         <div class="resume-item">
           <div class="resume-item-head"><span>The Ark: Core Breach — First-Person Sci-Fi Systems Prototype</span><span class="resume-date">2026</span></div>
           <div class="resume-item-sub">Unity 6, C#, Unity Input System, TextMesh Pro</div>
           <ul class="resume-bullets">
-            <li>Built a first-person sci-fi gameplay prototype in Unity, measured by a complete reactor-repair objective loop shipped as a playable Windows 64-bit build, by implementing raycast interaction and a single-item carry/install mechanic across 4 power cores.</li>
-            <li>Designed a responsive environmental storytelling system, measured by lighting, audio, UI, and camera changes reacting live to player progress, by building a state system toggling between alarm and stable station states.</li>
-            <li>Delivered a guided, navigable level, measured by a modular reactor chamber, supply room, and corridor layout, by using lighting and directional cues alongside a complete TextMesh Pro UI for objectives and progress tracking.</li>
+            <li>A reactor-repair objective loop with raycast interaction and a carry-and-install mechanic across 4 power cores, built as a playable Windows 64-bit build.</li>
+            <li>An alarm/stable station state system that changes lighting, audio, UI and camera as the player progresses.</li>
+            <li>A modular reactor chamber, supply room and corridor, with lighting and directional cues guiding the player and a TextMesh Pro UI tracking objectives.</li>
           </ul>
         </div>
         <div class="resume-item">
           <div class="resume-item-head"><span>Lost in Trafalgar — VR Gameplay Design</span><span class="resume-date">2025</span></div>
-          <div class="resume-item-sub">INM717 Experiencing the Unknown, City St George's · Unity, Meta Quest 2</div>
+          <div class="resume-item-sub">INM717 Experiencing the Unknown, City St George's · Unity, Meta Quest 2 · Group project</div>
           <ul class="resume-bullets">
-            <li>Designed gameplay and puzzle systems for a Unity VR mystery experience, measured by a 5-minute-plus immersive experience built for Meta Quest 2, by architecting a branching puzzle-dependency flow with multiple completion routes.</li>
-            <li>Created VR object interactions and affordances, measured by props including newspapers, bottles, and cameras guiding player behaviour, by combining visual, spatial-audio, and environmental cues.</li>
-            <li>Contributed gameplay sketches and 3D assets to the wider team, measured by an integrated interactive environment supporting the project's digital-disconnection theme, by collaborating directly with programmers and environment designers.</li>
+            <li>Designed the gameplay and puzzles for a 5-minute-plus VR mystery on Meta Quest 2, with a branching puzzle-dependency flow and several routes to the ending.</li>
+            <li>Designed VR interactions with props such as newspapers, bottles and cameras, guiding the player through visual, spatial-audio and environmental cues.</li>
+            <li>Contributed gameplay sketches and 3D assets, working directly with the team's programmers and environment designers.</li>
           </ul>
         </div>
       </div>
@@ -781,52 +777,30 @@
           <div class="resume-item-head"><span>Team Member</span><span class="resume-date">Jul 2026 – Present</span></div>
           <div class="resume-item-sub">The Salad Project · London</div>
           <ul class="resume-bullets">
-            <li>Maintained food hygiene and allergen compliance standards, measured by consistent adherence during high-volume, physically demanding shifts, by preparing fresh salads to order and running the till across a fast-paced front and back of house team.</li>
-            <li>Kept service running smoothly under pressure, measured by consistent food safety and presentation standards across every shift, by coordinating closely with kitchen and floor staff across multiple stations.</li>
+            <li>Prepare salads to order and run the till in a fast-paced front- and back-of-house team, keeping to food hygiene and allergen standards on high-volume shifts.</li>
           </ul>
         </div>
         <div class="resume-item">
           <div class="resume-item-head"><span>Sales Assistant</span><span class="resume-date">Mar 2026 – Jun 2026</span></div>
           <div class="resume-item-sub">The Salad Kitchen · London</div>
           <ul class="resume-bullets">
-            <li>Delivered fresh, made-to-order salad bowls daily, measured by consistent completion of full morning prep, by blending dressings and hummus, making labneh, baking focaccia, and slow-roasting lamb, chicken, and mushrooms.</li>
-            <li>Ran an outdoor market stall independently, measured by full setup and standalone service delivery, by handling focaccia sandwich service, proactive upselling, and adapting fluidly between stall and in-store operations.</li>
+            <li>Ran the full morning prep (dressings, hummus, labneh, focaccia and slow-roasted meats and mushrooms) and ran an outdoor market stall on my own, from setup to service.</li>
           </ul>
         </div>
         <div class="resume-item">
           <div class="resume-item-head"><span>Barista and Waiter</span><span class="resume-date">Aug 2025 – Nov 2025</span></div>
           <div class="resume-item-sub">UBA Shoreditch · London</div>
           <ul class="resume-bullets">
-            <li>Delivered full table service across high-volume shifts, measured by consistent coverage from dinner through breakfast and lunch, by taking orders, upselling, and serving wine across multiple service periods.</li>
-            <li>Supported bar and kitchen coordination, measured by smooth front-of-house/back-of-house handoffs during busy service, by pouring drinks, preparing espresso, and assisting as food runner and commis.</li>
+            <li>Table service across breakfast, lunch and dinner, plus drinks, espresso and food running between bar and kitchen.</li>
           </ul>
         </div>
       </div>
 
-      <div class="resume-cols">
-        <div class="resume-col" data-reveal>
-          <h3 class="resume-h">Education</h3>
-          <div class="resume-item">
-            <div class="resume-item-head"><span>MSc Computer Games Technology with VR</span><span class="resume-date">2024–2026 · Merit</span></div>
-            <div class="resume-item-sub">City St George's, University of London · London</div>
-            <ul class="resume-bullets"><li>Computer Graphics (C++/OpenGL/GLSL), Computer Games Architecture (C#/MonoGame), Advanced Games Technology (C++17/OpenGL, physics, AI), Game Development Process (Unity 6), Virtual Reality Systems, Individual Research Project.</li></ul>
-          </div>
-          <div class="resume-item">
-            <div class="resume-item-head"><span>BSc Media Technology (Game Design Specialisation)</span><span class="resume-date">2018–2021</span></div>
-            <div class="resume-item-sub">ICAT College of Design &amp; Media · Chennai, India</div>
-          </div>
-        </div>
-        <div class="resume-col" data-reveal>
-          <h3 class="resume-h">Certifications</h3>
-          <ul class="resume-cert-list">
-            <li>Microsoft Security Essentials Professional Certificate, Microsoft and LinkedIn (2025): AI Security, Cloud Security, GRC</li>
-            <li>Introduction to AI Governance, LinkedIn Learning</li>
-            <li>Ethics in the Age of Generative AI, LinkedIn Learning (Feb 2026)</li>
-            <li>Unity 3D 2021 Essential Training, LinkedIn Learning</li>
-            <li>Game Design and Development 1: 2D Shooter, Michigan State University (2024): C#, OOP, Software Architecture</li>
-            <li>Food Hygiene (Level 2), Allergy Awareness, Manual Handling, First Aid at Work, Fire Safety</li>
-          </ul>
-        </div>
+      <div class="resume-block" data-reveal>
+        <h3 class="resume-h">Other Certifications</h3>
+        <ul class="resume-cert-list">
+          <li>Food Hygiene (Level 2), Allergy Awareness, Manual Handling, First Aid at Work, Fire Safety</li>
+        </ul>
       </div>
     </div>
     </div>
@@ -858,8 +832,8 @@
 </div>
 
 <div id="modalRoot"></div>
-<div class="cursor-tag" id="cursorTag">[ OPEN ]</div>
-<div class="crt-flicker" id="crtFlicker"></div>
+<div class="cursor-tag" id="cursorTag" aria-hidden="true">[ OPEN ]</div>
+<div class="crt-flicker" id="crtFlicker" aria-hidden="true"></div>
 <div class="help-overlay" id="helpOverlay">
   <div class="win">
     <div class="win-bar"><span class="win-dots"><span class="win-dot r"></span><span class="win-dot y"></span><span class="win-dot g"></span></span><span class="win-path">~/help</span></div>
@@ -917,9 +891,35 @@
   const burgerBtn = document.getElementById('burgerBtn');
   const mobileMenu = document.getElementById('mobileMenu');
   const mmClose = document.getElementById('mmClose');
-  burgerBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
-  mmClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
-  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+  function openMenu(){
+    mobileMenu.classList.add('open');
+    burgerBtn.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('modal-open');
+    setTimeout(() => mobileMenu.querySelector('a').focus(), 50);
+  }
+  function closeMenu(restoreFocus){
+    if (!mobileMenu.classList.contains('open')) return;
+    mobileMenu.classList.remove('open');
+    burgerBtn.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('modal-open');
+    if (restoreFocus) burgerBtn.focus();
+  }
+  burgerBtn.addEventListener('click', openMenu);
+  mmClose.addEventListener('click', () => closeMenu(true));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => closeMenu(false)));
+  mobileMenu.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeMenu(true);
+    else trapTab(e, mobileMenu);
+  });
+
+  function trapTab(e, container){
+    if (e.key !== 'Tab') return;
+    const items = [...container.querySelectorAll('a[href], button, iframe, [tabindex="0"]')].filter(el => el.offsetParent !== null);
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
 
   const ICONS = {
     unity: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>',
@@ -1020,8 +1020,8 @@
     {
       id: "acf", title: "Action Combat Framework", category: "unity", featured: true,
       tagline: "Modular melee combat system in Unity: FSM, input buffering, hitbox system and a full custom-editor debug suite.",
-      status: "In Development", year: "2026", tags: ["Unity 6", "C#", "FSM", "Enemy AI"],
-      description: "A from-scratch action-combat system built as the first project in a 30-day Unity gameplay-programming portfolio sprint, aimed at demonstrating combat feel and tooling depth to studio interviewers.",
+      status: "In Development", year: "2026", tags: ["Unity 2022.3", "C#", "FSM", "Enemy AI"],
+      description: "A from-scratch melee combat framework for Unity. One generic state machine runs the player, the enemies and the UI, and three custom Editor tools make every hit, state change and timing window inspectable.",
       systems: [
         "A single generic FSM driving player combat, enemy AI and UI simultaneously, with transition priority, debug history and forced-state interrupts",
         "Full player combat kit: 3-hit combo, heavy attacks, i-frame dodging and configurable block damage reduction, via input buffering and a data-driven hitbox/hurtbox system with per-swing duplicate-hit prevention",
@@ -1039,14 +1039,15 @@
     {
       id: "arkcorebreach", title: "The Ark: Core Breach", category: "unity",
       tagline: "First-person sci-fi systems prototype in Unity: a reactor-repair loop with a full environmental storytelling system.",
-      status: "Released", year: "2026", tags: ["Unity 6", "C#", "Input System", "TextMesh Pro"],
+      status: "Prototype", year: "2026", tags: ["Unity 6", "C#", "Input System", "TextMesh Pro"],
       description: "A first-person sci-fi gameplay prototype built in Unity, shipped as a playable Windows 64-bit build.",
       systems: [
         "Complete reactor-repair objective loop: raycast interaction and a single-item carry/install mechanic across 4 power cores",
         "Responsive environmental storytelling: lighting, audio, UI and camera changes reacting live to player progress via a state system toggling between alarm and stable station states",
         "A guided, navigable level — modular reactor chamber, supply room and corridor layout — using lighting and directional cues alongside a complete TextMesh Pro UI for objectives and progress tracking"
       ],
-      links: []
+      links: [],
+      note: "The source and Windows build aren't public yet. Email me and I'll send the build."
     },
     {
       id: "aut", title: "Accessibility UI Tester", category: "unity",
@@ -1070,18 +1071,17 @@
       ]
     },
     {
-      id: "forklift", title: "Forklift Idle", category: "web",
-      tagline: "Data-driven logistics simulation & idle game: JSON-driven progression, observer-pattern event architecture.",
-      status: "In Development", year: "2025", tags: ["Idle Game", "JSON Config", "Observer Pattern"],
-      description: "A personal idle-simulation project applying monetisation and retention design learned from two shipped commercial titles, built as a single dependency-free HTML file (~7,000 lines). Playable in full below.",
+      id: "forklift", title: "Forklift", category: "web",
+      tagline: "Food-delivery idle game in one dependency-free HTML file: dual-currency economy, real-world delivery routing and an installable PWA.",
+      status: "In Development", year: "2026", tags: ["JavaScript", "Leaflet.js", "PWA", "Idle Game"],
+      description: "A personal food-delivery idle game that applies the monetisation and retention design from two shipped commercial titles. It is a single dependency-free HTML file of about 7,000 lines, and you can play it in full here.",
       systems: [
-        "Data-driven progression: resource generation, delivery loop and upgrade tiers via a central JSON config, zero hardcoded values — 28 restaurants across 4 unlock tiers and 284 menu items with rarity tiers and cuisine mastery discounts",
+        "Data-driven progression: every tunable value lives in one central CFG object, covering 28 restaurants across 4 unlock tiers and 284 menu items with rarity tiers and cuisine mastery discounts",
         "Dual-currency economy with 4 built-in minigames feeding wallet income, alongside daily tasks, streak rewards and a prestige soft-reset",
-        "Observer-pattern event architecture decoupling game logic from UI state",
         "Live delivery tracking with real-world routing: Leaflet.js integrated with the OSRM routing API, plus WebAudio sound and localStorage state persistence",
         "Shipped as an installable, offline-capable Progressive Web App: service-worker caching, a Web App Manifest, and TWA/PWABuilder packaging for the Play Store"
       ],
-      links: [], playUrl: "games/forklift/index.html"
+      links: [{ label: "Repository", href: "https://github.com/jaygoneelz/forklift" }], playUrl: "games/forklift/"
     },
     {
       id: "bounce", title: "8-Bit Bounce", category: "desktop", platforms: ["desktop", "web"],
@@ -1130,13 +1130,13 @@
       id: "drivecircuit", title: "Drive Circuit", category: "desktop",
       tagline: "OpenGL racing game with procedural spline track generation and a GLSL weather system.",
       status: "Released", year: "2024–25", tags: ["C++", "OpenGL", "GLSL"],
-      description: "Built for INM376 Computer Graphics under Dr Eddie Edwards: a graphics-focused racing build centred on procedural track generation and shader work.",
+      description: "Built for INM376 Computer Graphics under Dr Eddie Edwards: a graphics-focused racing build centred on procedural track generation and shader work. The repository has the full source, a prebuilt Windows executable and the coursework report.",
       systems: [
         "Catmull-Rom spline track generation with arc-length parameterisation and TNB-frame cameras across 4 distinct camera modes",
         "Three custom GLSL rendering effects: exponential distance fog, multi-texturing, and an animated storm shader with procedural rain and lightning",
         "Complete gameplay loop — speed control, lap timing and collision-based pickups through a drop-shadow HUD — with 4 external OBJ meshes and 40 animated lane markers"
       ],
-      links: []
+      links: [{ label: "Source, Windows build and report", href: "https://github.com/jaygoneelz/drive-circuit" }]
     },
     {
       id: "raddx", title: "RADDX Racing Metaverse", category: "mobile", discontinued: true,
@@ -1216,7 +1216,7 @@
     if (p.playUrl) {
       return `
         <div class="proj-media playable${p.playAspect === 'landscape' ? ' landscape' : ''}" data-video="" data-cursor="play">
-          <iframe src="${p.playUrl}" title="${p.title} ${p.playLabel || 'playable build'}" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+          <iframe src="${p.playUrl}" title="${p.title} ${p.playLabel || 'playable build'}" loading="lazy" allow="fullscreen"></iframe>
           <div class="video-flag"><span class="dot"></span><span class="flag-text">${p.playLabel || 'Playable build'}</span><a href="${p.playUrl}" target="_blank" rel="noopener" class="yt-link">Open fullscreen ↗</a></div>
         </div>`;
     }
@@ -1243,11 +1243,11 @@
   const cats = ['all', ...Array.from(new Set(PROJECTS.map(p => p.category)))];
   const state = { cat: 'all', q: '' };
 
-  catTabs.innerHTML = cats.map(c => `<button class="tab ${c==='all'?'active':''}" data-cat="${c}">${c==='all'?'All':CAT_LABEL[c]}</button>`).join('');
+  catTabs.innerHTML = cats.map(c => `<button type="button" class="tab ${c==='all'?'active':''}" data-cat="${c}" aria-pressed="${c==='all'}">${c==='all'?'All':CAT_LABEL[c]}</button>`).join('');
   catTabs.querySelectorAll('.tab').forEach(btn => {
     btn.addEventListener('click', () => {
       state.cat = btn.dataset.cat;
-      catTabs.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b === btn));
+      catTabs.querySelectorAll('.tab').forEach(b => { b.classList.toggle('active', b === btn); b.setAttribute('aria-pressed', b === btn); });
       render();
     });
   });
@@ -1349,8 +1349,16 @@
           ico.classList.add('pulse');
         }, { passive: true });
       }
+      el.tabIndex = 0;
+      el.setAttribute('role', 'button');
+      el.setAttribute('aria-label', `Play ${el.closest('.proj').querySelector('h3').textContent.trim()} video with sound`);
+      el.addEventListener('keydown', e => {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target === el) { e.preventDefault(); el.click(); }
+      });
       el.addEventListener('click', () => {
         if (el.classList.contains('unlocked')) return;
+        el.removeAttribute('role');
+        el.removeAttribute('tabindex');
         el.classList.add('unlocked');
         const iframe = el.querySelector('iframe');
         if (iframe) {
@@ -1372,6 +1380,18 @@
       btn.addEventListener('click', () => openModal(PROJECTS.find(p => p.id === btn.dataset.id)));
     });
     wireVideoUnlock();
+    projList.querySelectorAll('.proj').forEach(card => {
+      const media = card.querySelector('.proj-media[data-video=""]:not(.playable)');
+      const more = card.querySelector('.proj-more');
+      if (!media || !more) return;
+      media.tabIndex = 0;
+      media.setAttribute('role', 'button');
+      media.setAttribute('aria-label', `Open ${card.querySelector('h3').textContent.trim()} breakdown`);
+      media.addEventListener('click', () => more.click());
+      media.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); more.click(); }
+      });
+    });
     projList.querySelectorAll('.proj').forEach(el => { el.setAttribute('data-reveal',''); revealObserver.observe(el); });
     wireCardTilt();
     wireTitleScramble();
@@ -1413,7 +1433,7 @@
       : p.videoId
       ? `<div class="modal-media"><iframe src="${activeSrc(p.videoId)}" title="${p.title} gameplay video" allow="autoplay; encrypted-media" loading="lazy"></iframe></div>`
       : p.playUrl
-      ? `<div class="modal-media playable${p.playAspect === 'landscape' ? ' landscape' : ''}"><iframe src="${p.playUrl}" title="${p.title} ${p.playLabel || 'playable build'}" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>`
+      ? `<div class="modal-media playable${p.playAspect === 'landscape' ? ' landscape' : ''}"><button type="button" class="modal-play" id="modalPlay">${ICONS[p.category]}<span>Load ${p.playLabel ? 'demo' : 'game'} here</span></button></div>`
       : COVERS[p.id]
       ? `<div class="modal-media"><div class="plate cover-plate">${COVERS[p.id]}</div></div>`
       : `<div class="modal-media"><div class="plate"><span class="picon">${ICONS[p.category]}</span></div></div>`;
@@ -1422,17 +1442,18 @@
         <div class="modal-extra-label">${v.label}</div>
         <div class="modal-extra-frame"><iframe src="${staticSrc(v.id)}" title="${p.title} ${v.label}" allow="encrypted-media" loading="lazy"></iframe></div>
       </div>`).join('');
+    lastFocus = document.activeElement;
     modalRoot.innerHTML = `
       <div class="modal-bg" id="modalBg">
-        <div class="modal win">
+        <div class="modal win" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
           <div class="win-bar"><span class="win-dots"><span class="win-dot r"></span><span class="win-dot y"></span><span class="win-dot g"></span></span><span class="win-path">~/projects/${p.id}.build</span><button class="modal-close" id="modalClose" aria-label="Close">✕</button></div>
           <div>
             ${media}
           </div>
-          ${p.playUrl ? `<div class="modal-note" style="border-bottom:1px solid var(--line); margin:0; padding:14px 28px;">Playing inline above. <a href="${p.playUrl}" target="_blank" rel="noopener" style="color:var(--accent);">Open fullscreen ↗</a></div>` : ''}
+          ${p.playUrl ? `<div class="modal-note" style="border-bottom:1px solid var(--line); margin:0; padding:14px 28px;">Load it above, or <a href="${p.playUrl}" target="_blank" rel="noopener" style="color:var(--accent);">open it fullscreen ↗</a></div>` : ''}
           <div class="modal-inner">
             <div class="modal-status">${statusLine(p)}</div>
-            <h3>${p.title}</h3>
+            <h3 id="modalTitle">${p.title}</h3>
             <div class="desc">${p.description}</div>
             ${extraVideos ? `<div class="syslabel">More footage</div><div class="modal-extra-grid">${extraVideos}</div>` : ''}
             <div class="syslabel">Systems</div>
@@ -1445,10 +1466,28 @@
       </div>`;
     document.getElementById('modalBg').addEventListener('click', e => { if (e.target.id === 'modalBg') closeModal(); });
     document.getElementById('modalClose').addEventListener('click', closeModal);
-    document.addEventListener('keydown', escClose);
+    const playBtn = document.getElementById('modalPlay');
+    if (playBtn) playBtn.addEventListener('click', () => {
+      const holder = playBtn.parentElement;
+      playBtn.outerHTML = `<iframe src="${p.playUrl}" title="${p.title} ${p.playLabel || 'playable build'}" allow="fullscreen"></iframe>`;
+      holder.tabIndex = -1;
+      holder.focus();
+    });
+    document.addEventListener('keydown', modalKeys);
+    document.body.classList.add('modal-open');
+    document.getElementById('modalClose').focus();
   }
-  function escClose(e){ if (e.key === 'Escape') closeModal(); }
-  function closeModal(){ modalRoot.innerHTML = ''; document.removeEventListener('keydown', escClose); }
+  let lastFocus = null;
+  function modalKeys(e){
+    if (e.key === 'Escape') closeModal();
+    else trapTab(e, modalRoot);
+  }
+  function closeModal(){
+    modalRoot.innerHTML = '';
+    document.removeEventListener('keydown', modalKeys);
+    document.body.classList.remove('modal-open');
+    if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
+  }
 
   /* === interaction / motion layer === */
 
