@@ -1,0 +1,13 @@
+Copyright (c) 2026 Jaygovindhan Neelanarayanan. All rights reserved.
+
+The text, code, artwork, images and documents in this repository are not
+licensed for reuse. You may view them on https://jaygoneelz.github.io/ and
+link to them. Any other copying, modification or distribution needs written
+permission from the copyright holder: jaygoneelz@gmail.com
+
+Third-party material keeps its own terms:
+- fonts/archivo-*.woff2: Archivo, SIL Open Font License 1.1 (fonts/OFL-archivo.txt)
+- Game titles, logos, trailers and artwork from commercial projects belong to
+  their respective owners and are shown only to describe the author's work on them.
+- games/8bit-bounce/vendor: three.js, MIT License (games/8bit-bounce/vendor/LICENSE)
+- Libraries that games/forklift loads from public CDNs keep their own licences.

@@ -1,0 +1,4 @@
+Contact: mailto:jaygoneelz@gmail.com
+Expires: 2027-12-07T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://jaygoneelz.github.io/.well-known/security.txt
