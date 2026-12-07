@@ -1,18 +1,19 @@
-// Forklift — Service Worker v4.3
+// Forklift — Service Worker v4.3.1
 // Cache-first for static assets, network-first for map tiles
 
-const CACHE_NAME = 'forklift-v4.3';
+const CACHE_NAME = 'forklift-v4.3.1';
 const STATIC_ASSETS = [
   './index.html',
   './manifest.json',
   './icon.svg',
   './icon-192.png',
   './icon-512.png',
+  './fonts/baloo2-latin.woff2',
+  './fonts/nunito-latin.woff2',
   // CDN assets — cached on first load for offline play
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css',
-  'https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800;900&family=Nunito:wght@400;600;700&display=swap',
 ];
 
 // Install — pre-cache everything we can

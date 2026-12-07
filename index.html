@@ -26,8 +26,8 @@
 <link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="images/favicon-180.png">
 
-<!-- script-src lists a sha256 hash per inline script: recompute them whenever an inline script changes -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-88oDjAtJCYxLXPMd2HwGz6045NuDdIDn6jWQD5lfHs0=' 'sha256-uE5OBGj0iQwlh7rUpURwoY7W6HuTV1fU36AiGfXa68w=' 'sha256-WpU/IggTg/jPX9yADy2pVRTbjLcj36Hv7flXH+v3rCw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://img.youtube.com; font-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<!-- script-src pins each inline script by sha256: run tools/csp-hashes.py after editing one -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-88oDjAtJCYxLXPMd2HwGz6045NuDdIDn6jWQD5lfHs0=' 'sha256-uE5OBGj0iQwlh7rUpURwoY7W6HuTV1fU36AiGfXa68w=' 'sha256-+q9PLaz5ZqNFI9+aBiIxcZY63tPQyJwZ6vaMS5qeIJU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://img.youtube.com; font-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
@@ -641,11 +641,14 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="contactTitle">Contact</h2>
-        <p>Open to full-time gameplay programming and game design roles, and to freelance work. Email is the quickest way to reach me.</p>
+        <p class="t-neutral">Open to full-time roles in games and software, and to freelance work. Email is the quickest way to reach me.</p>
+        <p class="t-games">Open to full-time gameplay programming and game design roles, and to freelance work. Email is the quickest way to reach me.</p>
+        <p class="t-software">Open to graduate and junior software engineering, product engineering and product design roles, and to freelance work. Email is the quickest way to reach me.</p>
       </div>
-      <a class="contact-email" href="mailto:jaygoneelz@gmail.com">jaygoneelz@gmail.com</a>
+      <button type="button" class="btn btn-primary" id="showEmail">Show email address</button>
+      <a class="contact-email" id="contactEmail" hidden></a>
       <div class="contact-row">
-        <button type="button" class="btn btn-secondary btn-sm" id="copyEmail" data-email="jaygoneelz@gmail.com">Copy email address</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="copyEmail" hidden>Copy email address</button>
         <div class="contact-links">
           <a href="https://github.com/jaygoneelz" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
           <a href="https://www.linkedin.com/in/jaygovindhan-n-840aab147" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
@@ -1129,7 +1132,7 @@
     const btn = e.target.closest('.play-btn');
     if (!btn) return;
     const m = btn.closest('[data-inline-video]');
-    m.innerHTML = `<iframe src="${ytSrc(m.dataset.inlineVideo, '&autoplay=1')}" title="${esc(m.dataset.title)} video" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
+    m.innerHTML = `<iframe sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox" src="${ytSrc(m.dataset.inlineVideo, '&autoplay=1')}" title="${esc(m.dataset.title)} video" allow="autoplay; encrypted-media; fullscreen"></iframe>`;
     m.querySelector('iframe').focus();
   });
 
@@ -1279,12 +1282,23 @@
     if (open) fullRecord.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
   });
 
-  // copy email
+  // email is assembled on request so it never sits in the page source for scrapers
+  const emailAddress = () => ['jaygoneelz', 'gmail.com'].join('@');
+  const showBtn = document.getElementById('showEmail');
+  const emailLink = document.getElementById('contactEmail');
   const copyBtn = document.getElementById('copyEmail');
   const copyStatus = document.getElementById('copyStatus');
+  showBtn.addEventListener('click', () => {
+    emailLink.href = 'mailto:' + emailAddress();
+    emailLink.textContent = emailAddress();
+    emailLink.hidden = false;
+    copyBtn.hidden = false;
+    showBtn.hidden = true;
+    emailLink.focus();
+  });
   copyBtn.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(copyBtn.dataset.email);
+      await navigator.clipboard.writeText(emailAddress());
       copyBtn.textContent = 'Copied';
       copyStatus.textContent = 'Email address copied';
     } catch (e) {
