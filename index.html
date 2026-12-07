@@ -753,7 +753,7 @@
         </div>
         <div class="resume-item">
           <div class="resume-item-head"><span>The Ark: Core Breach — First-Person Sci-Fi Systems Prototype</span><span class="resume-date">2026</span></div>
-          <div class="resume-item-sub">Unity 6, C#, Unity Input System, TextMesh Pro</div>
+          <div class="resume-item-sub">INM375 Game Design, City St George's · Unity 6, C#, Unity Input System, TextMesh Pro · github.com/jaygoneelz/the-ark-core-breach</div>
           <ul class="resume-bullets">
             <li>A reactor-repair objective loop with raycast interaction and a carry-and-install mechanic across 4 power cores, built as a playable Windows 64-bit build.</li>
             <li>An alarm/stable station state system that changes lighting, audio, UI and camera as the player progresses.</li>
@@ -1040,14 +1040,19 @@
       id: "arkcorebreach", title: "The Ark: Core Breach", category: "unity",
       tagline: "First-person sci-fi systems prototype in Unity: a reactor-repair loop with a full environmental storytelling system.",
       status: "Prototype", year: "2026", tags: ["Unity 6", "C#", "Input System", "TextMesh Pro"],
-      description: "A first-person sci-fi gameplay prototype built in Unity, shipped as a playable Windows 64-bit build.",
+      description: "A first-person sci-fi gameplay prototype built in Unity 6 for INM375 Game Design at City St George's. The Ark's reactor is failing: find the four missing power cores and install them to bring the station back from alarm to stable.",
       systems: [
         "Complete reactor-repair objective loop: raycast interaction and a single-item carry/install mechanic across 4 power cores",
         "Responsive environmental storytelling: lighting, audio, UI and camera changes reacting live to player progress via a state system toggling between alarm and stable station states",
         "A guided, navigable level — modular reactor chamber, supply room and corridor layout — using lighting and directional cues alongside a complete TextMesh Pro UI for objectives and progress tracking"
       ],
-      links: [],
-      note: "The source and Windows build aren't public yet. Email me and I'll send the build."
+      links: [{ label: "Repository", href: "https://github.com/jaygoneelz/the-ark-core-breach" }],
+      code: [
+        { label: "Objective flow and UI", file: "MissionManager.cs", href: "https://github.com/jaygoneelz/the-ark-core-breach/blob/main/Assets/Scripts/MissionManager.cs" },
+        { label: "Alarm and stable reactor states", file: "ReactorController.cs", href: "https://github.com/jaygoneelz/the-ark-core-breach/blob/main/Assets/Scripts/ReactorController.cs" },
+        { label: "Core installation", file: "ReactorSocket.cs", href: "https://github.com/jaygoneelz/the-ark-core-breach/blob/main/Assets/Scripts/ReactorSocket.cs" }
+      ],
+      note: "The two Asset Store environment packs can't be redistributed, so they aren't in the repository. Import them as the README explains and the scene opens complete."
     },
     {
       id: "aut", title: "Accessibility UI Tester", category: "unity",
