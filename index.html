@@ -141,6 +141,11 @@
   .hero-name-tag{font-family:"Space Mono",monospace; font-size:.76rem; font-weight:400; color:var(--ink-3); letter-spacing:.02em; margin-left:2px;}
   .hero-avatar{width:44px; height:44px; border-radius:50%; flex:none; background:var(--bg-3); border:1.5px solid var(--accent); object-fit:cover;}
   @media (max-width:480px){ .hero-avatar{width:38px; height:38px;} }
+  @media (max-width:560px){
+    .hero-name{display:grid; grid-template-columns:auto 1fr; column-gap:12px; row-gap:2px;}
+    .hero-avatar{grid-row:span 2;}
+    .hero-name-tag{margin-left:0;}
+  }
   .hero h1{font-size:clamp(2.1rem,5vw,3.4rem); line-height:1.14; letter-spacing:-.01em; text-transform:none;}
   .hero-bio{margin-top:26px; max-width:54ch; color:var(--ink-2); font-size:1.03rem; font-family:"Archivo",sans-serif;}
   .hero-ctas{display:flex; gap:16px; margin-top:34px; flex-wrap:wrap;}
@@ -224,7 +229,8 @@
   .proj-media.unlocked iframe{pointer-events:auto;}
   .proj-media.playable{aspect-ratio:3/4; cursor:default;}
   .proj-media.playable iframe{pointer-events:auto;}
-  @media (max-width:820px){ .proj-media.playable{aspect-ratio:9/13;} }
+  .proj-media.playable:not(.landscape){aspect-ratio:auto; height:640px;}
+  @media (max-width:860px){ .proj-media.playable:not(.landscape){height:min(640px, 84vh); min-height:580px;} }
   .proj-media .plate{width:100%; height:100%; display:flex; align-items:center; justify-content:center; position:relative;
     background-image:repeating-linear-gradient(135deg, transparent 0px, transparent 11px, var(--line) 11px, var(--line) 12px);}
   .proj-media .plate.video-plate{background-size:cover; background-position:center;}
@@ -523,7 +529,7 @@
         <div class="win-bar"><span class="win-dots"><span class="win-dot r"></span><span class="win-dot y"></span><span class="win-dot g"></span></span><span class="win-path">~/jay/README.md</span></div>
         <div class="win-body">
           <div class="eyebrow-mono"><span class="sq"></span>Game Developer · London</div>
-          <p class="hero-name"><img class="hero-avatar" src="images/avatar-hero.png" alt="Pixel-art avatar of Jay" width="44" height="44" loading="eager">Jaygovindhan Neelanarayanan <span class="hero-name-tag">— goes by Jay</span></p>
+          <p class="hero-name"><img class="hero-avatar" src="images/avatar-hero.png" alt="Pixel-art avatar of Jay" width="44" height="44" loading="eager"><span>Jaygovindhan Neelanarayanan</span> <span class="hero-name-tag">— goes by Jay</span></p>
           <h1 id="heroH1" style="visibility:hidden">I build the systems behind games that feel <span class="accent-tag">alive</span><span class="cursor"></span></h1>
           <p class="hero-bio">Game designer turned gameplay programmer. Three years in commercial mobile games, with credits on four shipped titles (two past a million downloads). Now I write C++17/OpenGL games, Unity combat systems and editor tooling, and the data-driven architecture underneath them.</p>
           <div class="hero-ctas">
@@ -539,7 +545,8 @@
           <div class="hstat">&nbsp;&nbsp;<span class="json-key">"shipped_title_credits"</span>: <span class="json-val count-up" data-count="4">0</span><span class="json-line">,</span></div>
           <div class="hstat">&nbsp;&nbsp;<span class="json-key">"titles_past_1M_downloads"</span>: <span class="json-val count-up" data-count="2">0</span><span class="json-line">,</span></div>
           <div class="hstat">&nbsp;&nbsp;<span class="json-key">"portfolio_builds"</span>: <span class="json-val count-up" id="buildCount" data-count="9">0</span><span class="json-line">,</span></div>
-          <div class="hstat">&nbsp;&nbsp;<span class="json-key">"program"</span>: <span class="json-val">"MSc Games Tech &amp; VR · Merit"</span><span class="json-line">,</span></div>
+          <div class="hstat">&nbsp;&nbsp;<span class="json-key">"program"</span>: <span class="json-val">"MSc Games Tech &amp; VR"</span><span class="json-line">,</span></div>
+          <div class="hstat">&nbsp;&nbsp;<span class="json-key">"grade"</span>: <span class="json-val">"Merit"</span><span class="json-line">,</span></div>
           <div class="hstat">&nbsp;&nbsp;<span class="json-key">"currently"</span>: <span class="json-val">"open to gameplay roles"</span><span class="json-line">,</span></div>
           <div class="hstat">&nbsp;&nbsp;<span class="json-key">"location"</span>: <span class="json-val">"London / Remote"</span></div>
           <div class="json-line">}<span class="cursor"></span></div>
