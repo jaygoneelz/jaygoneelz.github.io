@@ -1201,7 +1201,7 @@
     }
   
   ];
-  const ORDER = ['acf', 'lablockdown', 'aut', 'forklift', 'sideshooter', 'bounce', 'arkcorebreach', 'drivecircuit', 'trafalgar', 'raddx', 'hurley', 'mrracer'];
+  const ORDER = ['acf', 'raddx', 'hurley', 'lablockdown', 'aut', 'forklift', 'mrracer', 'sideshooter', 'bounce', 'arkcorebreach', 'drivecircuit', 'trafalgar'];
   PROJECTS.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
   PROJECTS.forEach((p, i) => p.idx = String(i + 1).padStart(2, '0'));
   document.getElementById('buildCount').dataset.count = PROJECTS.filter(p => p.category !== 'mobile').length;
