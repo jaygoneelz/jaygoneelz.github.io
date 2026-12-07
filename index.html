@@ -138,7 +138,6 @@
   .hero-avail{margin-top:var(--s5); font-size:var(--t-sm); color:var(--ink-2);}
   .hero-avail strong{color:var(--ink); font-weight:600;}
   :root:not([data-track="games"]) .t-games, :root:not([data-track="software"]) .t-software, :root[data-track] .t-neutral{display:none !important;}
-  .todo{background:var(--select); color:var(--select-ink); padding:1px 5px; border-radius:2px; font-weight:600; box-decoration-break:clone; -webkit-box-decoration-break:clone;}
   .case h3{font-size:var(--t-md); margin-top:var(--s7);}
   .case p + p{margin-top:var(--s3);}
   .case p, .case li{max-width:42em;}
@@ -1125,14 +1124,12 @@
     m.querySelector('iframe').focus();
   });
 
-  const TODO = t => `<span class="todo">[TODO: Jay] ${t}</span>`;
   const CASES = {
     jobsdashboard: `<div class="case">
       <h3>The problem</h3>
       <p>I was running three separate job apps: one for UK employers that can sponsor a Scale-up visa, one for UK roles my experience transfers to, and one for games and tech roles in four EU countries. Checking them each morning meant three links, three CV uploads and three saved lists, and there was no single link I could share with other people looking for work.</p>
       <h3>Who it's for</h3>
       <p>Anyone looking for work in the UK, Europe or Gibraltar. The Scale-up view and the sponsor check help people who need a work visa, and the UK jobs view is for people who don't. It covers tech, games, business, hospitality, and media and communications, so it is useful well outside my own field.</p>
-      <p>${TODO('Who uses it besides you, and any feedback you have had.')}</p>
       <h3>My role</h3>
       <p>Solo. I wrote the design spec and the build plan, designed the interface, built the front end and the Python scrapers, set up the daily GitHub Actions run, and I keep it running. The spec, the plan and the README are public in the repository.</p>
       <h3>Key decisions and trade-offs</h3>
@@ -1145,7 +1142,6 @@
       <h3>How I worked with AI agents</h3>
       <p>I built it with Claude Code. Before any code was written I set the direction in two documents: a design spec with goals, non-goals and anti-goals (for example, the CV leaving the browser, or one failed sweep blanking the other dashboards), and a task-by-task build plan with the interfaces each part had to meet.</p>
       <p>The plan listed the risky cases I wanted reviewed, such as corrupt data left by the old apps, a missing data file, and the same role appearing in two views. Each task came with tests: unit tests with node:test, pytest for the daily runner, and a Playwright smoke test. I also set the rules the agents had to follow, such as commit identity and code style, and later ran a security hardening pass that included renaming helpers that CodeQL read as secrets.</p>
-      <p>${TODO('One or two concrete times you rejected or corrected agent output, and how you checked its work.')}</p>
       <h3>What changed after real use</h3>
       <p>In its first three days live, from 5 to 7 December 2026, I:</p>
       <ul class="highlights">
@@ -1155,13 +1151,11 @@
         <li>merged copies of the same advert posted in many towns, and dropped expired Reed listings</li>
         <li>added Gibraltar roles, and a fourth UK jobs view for people who don't need sponsorship</li>
       </ul>
-      <p>${TODO('Which of these came from feedback from other people, as opposed to fixes you spotted yourself.')}</p>
       <h3>Screenshots</h3>
       <div class="case-shots">
         <figure><img src="images/jobs-dashboard-desktop.jpg" alt="Desktop split view: matched roles on the left, the selected role on the right with the CV skills that match it" loading="lazy" width="1440" height="900"><figcaption>Split view on a wide screen, with the Games developer sample CV loaded.</figcaption></figure>
         <figure><img src="images/jobs-dashboard-phone.jpg" alt="The same matched roles on a phone, each with apply, save and share buttons" loading="lazy" width="540" height="1168"><figcaption>The same list on a phone.</figcaption></figure>
       </div>
-      <p>${TODO('Confirm these screenshots of live listings are fine to publish.')}</p>
     </div>`
   };
 
