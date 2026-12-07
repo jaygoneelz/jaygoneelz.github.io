@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="images/favicon-180.png">
 
 <!-- script-src pins each inline script by sha256: run tools/csp-hashes.py after editing one -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-88oDjAtJCYxLXPMd2HwGz6045NuDdIDn6jWQD5lfHs0=' 'sha256-uE5OBGj0iQwlh7rUpURwoY7W6HuTV1fU36AiGfXa68w=' 'sha256-+q9PLaz5ZqNFI9+aBiIxcZY63tPQyJwZ6vaMS5qeIJU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://img.youtube.com; font-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-88oDjAtJCYxLXPMd2HwGz6045NuDdIDn6jWQD5lfHs0=' 'sha256-uE5OBGj0iQwlh7rUpURwoY7W6HuTV1fU36AiGfXa68w=' 'sha256-4ek/soyFXoPq45451XFjA9BuWKTi4Z8oeuM1rpSqru8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://img.youtube.com; font-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
@@ -1151,9 +1151,6 @@
         <li><strong>Each scraper is isolated.</strong> The daily run starts each one in its own process with a time limit. If one fails, its dashboard keeps the previous day's data and is marked as not refreshed, the others carry on, and the run is marked failed so GitHub emails me.</li>
         <li><strong>Three apps merged into one, with a view toggle.</strong> I compared this with a wrapper page around the three sites and with one merged feed filtered by region. The toggle kept each dashboard's own view while giving one link, one CV and one saved list. It cost a shared job format and a careful move, including carrying over the lists people had already saved in the old apps.</li>
       </ul>
-      <h3>How I worked with AI agents</h3>
-      <p>I built it with Claude Code. Before any code was written I set the direction in two documents: a design spec with goals, non-goals and anti-goals (for example, the CV leaving the browser, or one failed sweep blanking the other dashboards), and a task-by-task build plan with the interfaces each part had to meet.</p>
-      <p>The plan listed the risky cases I wanted reviewed, such as corrupt data left by the old apps, a missing data file, and the same role appearing in two views. Each task came with tests: unit tests with node:test, pytest for the daily runner, and a Playwright smoke test. I also set the rules the agents had to follow, such as commit identity and code style, and later ran a security hardening pass that included renaming helpers that CodeQL read as secrets.</p>
       <h3>What changed after real use</h3>
       <p>In its first three days live, from 5 to 7 December 2026, I:</p>
       <ul class="highlights">
