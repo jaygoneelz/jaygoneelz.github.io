@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="images/favicon-180.png">
 
 <!-- script-src pins each inline script by sha256: run tools/csp-hashes.py after editing one -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-88oDjAtJCYxLXPMd2HwGz6045NuDdIDn6jWQD5lfHs0=' 'sha256-uE5OBGj0iQwlh7rUpURwoY7W6HuTV1fU36AiGfXa68w=' 'sha256-4ek/soyFXoPq45451XFjA9BuWKTi4Z8oeuM1rpSqru8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://img.youtube.com; font-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SuV4XpseOLbyVe0mn9GNXoClIxQC01DZ+5gJBd1NbuE=' 'sha256-uE5OBGj0iQwlh7rUpURwoY7W6HuTV1fU36AiGfXa68w=' 'sha256-d/wghJgPWoe+iCk/dUS07taoT5TOiiBOH/jPA6EigNU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://img.youtube.com; font-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
@@ -36,7 +36,7 @@
     const h = location.hash.slice(1);
     const t = q === 'games' || q === 'software' ? q
       : h === 'games' || h === 'software' ? h
-      : h === 'jobs-dashboard' ? 'software' : '';
+      : h === 'jobs-dashboard' || h === 'slip-ledger' ? 'software' : '';
     if (t) document.documentElement.setAttribute('data-track', t);
   })();
   try {
@@ -147,7 +147,9 @@
   .case .highlights{color:var(--ink);}
   .case-shots{display:grid; grid-template-columns:minmax(0,3fr) minmax(0,1fr); gap:var(--s4); align-items:start;}
   .case-shots figure img{width:100%; height:auto; border-radius:var(--radius); border:1px solid var(--rule);}
-  .case-shots figcaption{margin-top:var(--s2); font-size:var(--t-sm); color:var(--ink-2);}
+  .case-shots figcaption, .case-shot-wide figcaption{margin-top:var(--s2); font-size:var(--t-sm); color:var(--ink-2);}
+  .case-shot-wide{margin-block:var(--s4);}
+  .case-shot-wide img{width:100%; height:auto; border-radius:var(--radius); border:1px solid var(--rule);}
   @media (max-width:640px){ .case-shots{grid-template-columns:minmax(0,1fr);} .case-shots figure:last-child img{max-width:260px;} }
 
   .credits{background:var(--surface); border:1px solid var(--rule); border-radius:var(--radius); padding:var(--s5) var(--s5) var(--s3);}
@@ -238,6 +240,9 @@
   .card p{margin-top:var(--s2); color:var(--ink-2); font-size:.98rem; line-height:1.5;}
   .card-meta{margin-top:var(--s3); font-size:var(--t-sm); color:var(--ink-3);}
   .card-meta strong{color:var(--ink-2); font-weight:600;}
+  .card-links{position:relative; z-index:1; display:flex; flex-wrap:wrap; gap:var(--s2) var(--s5); margin-top:var(--s3); font-size:var(--t-sm);}
+  .card-links a{font-weight:600; text-underline-offset:3px;}
+  .card-links a:hover{background:var(--select); color:var(--select-ink); box-shadow:0 0 0 3px var(--select); text-decoration-color:transparent;}
 
   /* experience */
   .xp-grid{display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:var(--s8);}
@@ -395,6 +400,10 @@
         <p>Web apps and tools: a job search app that rebuilds its data every morning, a Unity Editor extension from my MSc research, and an installable web app with live map routing.</p>
       </div>
       <div class="features" id="softwareFeatured"></div>
+      <div class="more">
+        <h3>More software</h3>
+        <div class="grid" id="softwareGrid"></div>
+      </div>
     </div>
   </section>
 
@@ -1015,6 +1024,22 @@
         { label: "In-browser CV matching", file: "match.js", href: "https://github.com/jaygoneelz/jobs-dashboard/blob/main/docs/match.js" },
         { label: "Scheduled workflow", file: "update.yml", href: "https://github.com/jaygoneelz/jobs-dashboard/blob/main/.github/workflows/update.yml" }
       ]
+    },
+    {
+      id: "slipledger", title: "Slip Ledger", category: "web",
+      tagline: "See what moved between two schedule updates, and whether anyone explained why.",
+      status: "Live", year: "2026", tags: ["React", "TypeScript", "Vite", "Vitest", "MCP"],
+      description: "A web app I built in my own project time. It compares two versions of a schedule and shows what moved, by how much, and whether a reason was recorded.",
+      systems: [
+        "Compares any two of New York City's Capital Projects Dashboard reports, using real public data from NYC Open Data",
+        "Compares task-level construction programmes from JSON or CSV, with critical path, finish drivers and predecessor changes",
+        "Ships an MCP server so Claude can answer questions about the schedules from the same tested engine"
+      ],
+      links: [
+        { label: "Live app", href: "https://jaygoneelz.github.io/slip-ledger/" },
+        { label: "Source", href: "https://github.com/jaygoneelz/slip-ledger" },
+        { label: "Example: January vs May 2026", href: "https://jaygoneelz.github.io/slip-ledger/?from=202601&to=202605&item=DDC-4180" }
+      ]
     }
   ];
 
@@ -1034,10 +1059,13 @@
     drivecircuit:  { track: ['games'], role: 'Solo project, coursework' },
     trafalgar:     { track: ['games'], role: 'Gameplay and puzzle design, group project' },
     aut:           { track: ['software'], featured: { software: 2 }, role: 'Solo project, MSc research' },
+    slipledger:    { track: ['software'], role: 'Solo project', slug: 'slip-ledger', features: false, cardLinks: 2, hideMedia: true,
+                     image: { src: 'images/slip-ledger-overview.jpg', alt: 'Slip Ledger comparing New York City capital project reports from January and May 2026' } },
     jobsdashboard: { track: ['software'], featured: { software: 1 }, role: 'Solo project', slug: 'jobs-dashboard',
                      image: { src: 'images/jobs-dashboard-cover.jpg', alt: 'Jobs Dashboard split view: a list of matched roles beside the selected role, with the skills from the CV that match it' } }
   };
   const GRID_ORDER = ['hurley', 'mrracer', 'forklift', 'sideshooter', 'bounce', 'arkcorebreach', 'drivecircuit', 'trafalgar'];
+  const SOFTWARE_GRID = ['slipledger'];
   PROJECTS.forEach(p => {
     const m = META[p.id];
     p.taglines = Object.assign({ base: p.tagline }, m.tagline);
@@ -1110,15 +1138,16 @@
     </article>`;
   }
 
-  function cardHTML(p){
+  function cardHTML(p, track = 'games'){
     const notes = [];
     if (!/^(released|shipped|completed|live)$/i.test(p.status)) notes.push(sentence(p.status));
     if (p.playUrl) notes.push('Playable in your browser');
     return `<article class="card">
       <div class="media">${coverHTML(p)}</div>
-      <h4><button type="button" data-open="${p.id}" data-from="games">${esc(p.title)}</button></h4>
-      <p>${esc(taglineFor(p, 'games'))}</p>
+      <h4><button type="button" data-open="${p.id}" data-from="${track}">${esc(p.title)}</button></h4>
+      <p>${esc(taglineFor(p, track))}</p>
       <p class="card-meta"><strong>${esc(PLATFORM[p.category] || '')}</strong>, ${esc(p.year)}${notes.length ? `. ${notes.join('. ')}` : ''}.</p>
+      ${p.cardLinks ? `<p class="card-links">${p.links.slice(0, p.cardLinks).map(l => `<a href="${l.href}" target="_blank" rel="noopener">${esc(l.label)}<span class="sr-only">: ${esc(p.title)} (opens in a new tab)</span></a>`).join('')}</p>` : ''}
     </article>`;
   }
 
@@ -1126,6 +1155,7 @@
   document.getElementById('gamesFeatured').innerHTML = featured('games').map(p => featureHTML(p, 'games')).join('');
   document.getElementById('softwareFeatured').innerHTML = featured('software').map(p => featureHTML(p, 'software')).join('');
   document.getElementById('gamesGrid').innerHTML = GRID_ORDER.map(id => cardHTML(byId[id])).join('');
+  document.getElementById('softwareGrid').innerHTML = SOFTWARE_GRID.map(id => cardHTML(byId[id], 'software')).join('');
 
   // videos load only when asked for
   document.addEventListener('click', e => {
@@ -1137,6 +1167,36 @@
   });
 
   const CASES = {
+    slipledger: `<div class="case">
+      <h3>The problem</h3>
+      <p>When a new version of a schedule is published, the dates that moved sit among hundreds that didn't, and it is hard to see which changes came with an explanation. I wanted a tool that answers two questions for any pair of updates: what moved, and did anyone say why?</p>
+      <h3>What it found</h3>
+      <p>Comparing New York City's May 2026 Capital Projects Dashboard report with January 2026:</p>
+      <ul class="highlights">
+        <li>357 projects are now forecast to finish later, with a median slip of 133 days.</li>
+        <li>69 of them (19%) have no reason recorded.</li>
+        <li>Across all eight report-to-report updates since the city started collecting reasons, from January 2024 to May 2026, 994 of 3,406 slips (29%) had no reason.</li>
+        <li>The largest single unexplained slip was NYPL pedestrian improvements, which moved 1,098 days in one report.</li>
+      </ul>
+      <h3>How it works</h3>
+      <p>By default it runs on real public data from NYC Open Data. Pick any two of the city's reports and it lists the projects whose completion dates moved, by how much, and whether the agency recorded a reason. Every comparison and project has its own shareable link, and a weekly GitHub Actions run refreshes the data and redeploys the site.</p>
+      <p>A second mode compares task-level construction programmes loaded as JSON or CSV, showing the critical path, what drives the finish date, and changes to predecessors.</p>
+      <p>It also ships an MCP server, so Claude can answer questions about the schedules using the same tested engine as the app.</p>
+      <h3>Engineering decisions</h3>
+      <ul class="highlights">
+        <li><strong>Checked against the source.</strong> My computed changes match NYC's own published variance for all 6,007 report-to-report updates.</li>
+        <li><strong>A fair test for unexplained.</strong> A slip only counts as unexplained when NYC was collecting reasons at the time, so gaps from before the city asked for reasons are not counted.</li>
+        <li><strong>One review model, an adapter per source.</strong> City reports and construction programmes feed the same source-agnostic model, so both modes share the same review screens and engine.</li>
+        <li><strong>Accessible and tested.</strong> Keyboard navigation and WCAG 2.1 AA with a clean axe scan from 375px to 1440px, strict TypeScript, 87 Vitest tests, and five architecture decision records in the repository.</li>
+      </ul>
+      <h3>Screenshots</h3>
+      <figure class="case-shot-wide"><img src="images/slip-ledger-overview.jpg" alt="Slip Ledger comparing NYC's January and May 2026 reports: an impact summary showing 357 projects finishing later, 69 with no reason given and a median slip of 133 days, a plain-English summary, the largest unexplained slips, and a schedule chart" loading="lazy" width="1440" height="900"><figcaption>The overview for January against May 2026.</figcaption></figure>
+      <div class="case-shots">
+        <figure><img src="images/slip-ledger-unexplained-slip.jpg" alt="A selected project, the Asser Levy Recreation Center HVAC reconstruction, whose forecast completion moved 947 days later with no reason recorded, shown in the change list, the schedule chart and a field-by-field comparison" loading="lazy" width="1440" height="900"><figcaption>One project's unexplained 947-day slip, with its forecast history.</figcaption></figure>
+        <figure><img src="images/slip-ledger-mobile.jpg" alt="The impact summary and plain-English summary on a phone screen 375 pixels wide" loading="lazy" width="750" height="1624"><figcaption>The same summary at 375px.</figcaption></figure>
+      </div>
+      <figure class="case-shot-wide"><img src="images/slip-ledger-critical-path.jpg" alt="Construction programme mode on a sample programme: steel fabrication and delivery finishes 14 days later and becomes critical, pushing the project finish, with the affected successor tasks listed" loading="lazy" width="1440" height="900"><figcaption>Construction programme mode, showing a task that now drives the finish.</figcaption></figure>
+    </div>`,
     jobsdashboard: `<div class="case">
       <h3>The problem</h3>
       <p>I was running three separate job apps: one for UK employers that can sponsor a Scale-up visa, one for UK roles my experience transfers to, and one for games and tech roles in four EU countries. Checking them each morning meant three links, three CV uploads and three saved lists, and there was no single link I could share with other people looking for work.</p>
@@ -1205,15 +1265,15 @@
     modalRoot.innerHTML = `<div class="modal-bg" id="modalBg">
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-top"><span>${track === 'software' ? 'Software' : 'Games'}</span><button type="button" class="modal-close" id="modalClose">Close</button></div>
-        ${modalMedia(p)}
+        ${p.hideMedia ? '' : modalMedia(p)}
         <div class="modal-body">
           <h2 id="modalTitle">${esc(p.title)}</h2>
           ${factsHTML(p)}
           <p class="modal-desc">${p.description}</p>
           ${CASES[p.id] || ''}
           ${extras ? `<h3>More footage</h3><div class="extra-videos">${extras}</div>` : ''}
-          <h3>${CASES[p.id] ? 'Features' : 'What I built'}</h3>
-          <ul class="highlights">${p.systems.map(s => `<li>${s}</li>`).join('')}</ul>
+          ${p.features === false ? '' : `<h3>${CASES[p.id] ? 'Features' : 'What I built'}</h3>
+          <ul class="highlights">${p.systems.map(s => `<li>${s}</li>`).join('')}</ul>`}
           ${code}
           ${p.note ? `<p class="modal-note">${p.note}</p>` : ''}
           ${links ? `<div class="modal-links">${links}</div>` : ''}
