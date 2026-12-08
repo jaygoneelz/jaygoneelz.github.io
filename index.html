@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="images/favicon-180.png">
 
 <!-- script-src pins each inline script by sha256: run tools/csp-hashes.py after editing one -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SuV4XpseOLbyVe0mn9GNXoClIxQC01DZ+5gJBd1NbuE=' 'sha256-uE5OBGj0iQwlh7rUpURwoY7W6HuTV1fU36AiGfXa68w=' 'sha256-d/wghJgPWoe+iCk/dUS07taoT5TOiiBOH/jPA6EigNU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://img.youtube.com; font-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SuV4XpseOLbyVe0mn9GNXoClIxQC01DZ+5gJBd1NbuE=' 'sha256-uE5OBGj0iQwlh7rUpURwoY7W6HuTV1fU36AiGfXa68w=' 'sha256-+MG7IPaMyZu1fyaEUjT3Z2JSccerMimPDD49ZxyidQU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://img.youtube.com; font-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
@@ -397,7 +397,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="softwareTitle">Software</h2>
-        <p>Web apps and tools: a job search app that rebuilds its data every morning, a Unity Editor extension from my MSc research, and an installable web app with live map routing.</p>
+        <p>Web apps and tools: a schedule comparison app built on New York City's public data, a job search app that rebuilds its data every morning, a Unity Editor extension from my MSc research, and an installable web app with live map routing.</p>
       </div>
       <div class="features" id="softwareFeatured"></div>
       <div class="more">
@@ -1035,6 +1035,11 @@
         "Compares task-level construction programmes from JSON or CSV, with critical path, finish drivers and predecessor changes",
         "Ships an MCP server so Claude can answer questions about the schedules from the same tested engine"
       ],
+      metrics: [
+        { v: "6,007", l: "updates matched to NYC's own published variance" },
+        { v: "29%", l: "of slips since 2024 with no reason recorded" },
+        { v: "87", l: "Vitest tests in strict TypeScript" }
+      ],
       links: [
         { label: "Live app", href: "https://jaygoneelz.github.io/slip-ledger/" },
         { label: "Source", href: "https://github.com/jaygoneelz/slip-ledger" },
@@ -1050,7 +1055,7 @@
     lablockdown:   { track: ['games'], featured: { games: 3 }, role: 'Solo project' },
     hurley:        { track: ['games'], role: 'Game designer' },
     mrracer:       { track: ['games'], role: 'Car and environment art' },
-    forklift:      { track: ['games', 'software'], featured: { software: 3 }, role: 'Solo project',
+    forklift:      { track: ['games', 'software'], featured: { software: 4 }, role: 'Solo project',
                      tagline: { software: 'Installable web app in one HTML file: live delivery routing with Leaflet and OSRM, offline support, and every tunable value in one CFG object.' },
                      highlight: { software: /Leaflet|Progressive Web App|CFG/ } },
     sideshooter:   { track: ['games'], role: 'Solo project' },
@@ -1058,14 +1063,14 @@
     arkcorebreach: { track: ['games'], role: 'Solo project, coursework' },
     drivecircuit:  { track: ['games'], role: 'Solo project, coursework' },
     trafalgar:     { track: ['games'], role: 'Gameplay and puzzle design, group project' },
-    aut:           { track: ['software'], featured: { software: 2 }, role: 'Solo project, MSc research' },
-    slipledger:    { track: ['software'], role: 'Solo project', slug: 'slip-ledger', features: false, cardLinks: 2, hideMedia: true,
+    aut:           { track: ['software'], featured: { software: 3 }, role: 'Solo project, MSc research' },
+    slipledger:    { track: ['software'], featured: { software: 1 }, role: 'Solo project', slug: 'slip-ledger', features: false, cardLinks: 2, hideMedia: true,
                      image: { src: 'images/slip-ledger-overview.jpg', alt: 'Slip Ledger comparing New York City capital project reports from January and May 2026' } },
-    jobsdashboard: { track: ['software'], featured: { software: 1 }, role: 'Solo project', slug: 'jobs-dashboard',
+    jobsdashboard: { track: ['software'], featured: { software: 2 }, role: 'Solo project', slug: 'jobs-dashboard',
                      image: { src: 'images/jobs-dashboard-cover.jpg', alt: 'Jobs Dashboard split view: a list of matched roles beside the selected role, with the skills from the CV that match it' } }
   };
   const GRID_ORDER = ['hurley', 'mrracer', 'forklift', 'sideshooter', 'bounce', 'arkcorebreach', 'drivecircuit', 'trafalgar'];
-  const SOFTWARE_GRID = ['slipledger'];
+  const SOFTWARE_GRID = [];
   PROJECTS.forEach(p => {
     const m = META[p.id];
     p.taglines = Object.assign({ base: p.tagline }, m.tagline);
@@ -1121,7 +1126,7 @@
     const pick = p.highlight && p.highlight[track];
     const highlights = (pick ? p.systems.filter(s => pick.test(s)) : p.systems).slice(0, 3).map(s => `<li>${s}</li>`).join('');
     const metrics = p.metrics ? `<div class="metrics">${p.metrics.map(m => `<div><b>${esc(m.v)}</b><span>${esc(m.l)}</span></div>`).join('')}</div>` : '';
-    const primaryLink = (p.links || []).find(l => /repository|source|open the app/i.test(l.label));
+    const primaryLink = (p.links || []).find(l => /repository|source|open the app|live app/i.test(l.label));
     return `<article class="feature" aria-labelledby="t-${p.id}">
       ${featureMedia(p)}
       <div>
@@ -1156,6 +1161,7 @@
   document.getElementById('softwareFeatured').innerHTML = featured('software').map(p => featureHTML(p, 'software')).join('');
   document.getElementById('gamesGrid').innerHTML = GRID_ORDER.map(id => cardHTML(byId[id])).join('');
   document.getElementById('softwareGrid').innerHTML = SOFTWARE_GRID.map(id => cardHTML(byId[id], 'software')).join('');
+  document.getElementById('softwareGrid').parentElement.hidden = !SOFTWARE_GRID.length;
 
   // videos load only when asked for
   document.addEventListener('click', e => {
