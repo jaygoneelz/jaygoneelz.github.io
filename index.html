@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="images/favicon-180.png">
 
 <!-- script-src pins each inline script by sha256: run tools/csp-hashes.py after editing one -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SuV4XpseOLbyVe0mn9GNXoClIxQC01DZ+5gJBd1NbuE=' 'sha256-uE5OBGj0iQwlh7rUpURwoY7W6HuTV1fU36AiGfXa68w=' 'sha256-+MG7IPaMyZu1fyaEUjT3Z2JSccerMimPDD49ZxyidQU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://img.youtube.com; font-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SuV4XpseOLbyVe0mn9GNXoClIxQC01DZ+5gJBd1NbuE=' 'sha256-uE5OBGj0iQwlh7rUpURwoY7W6HuTV1fU36AiGfXa68w=' 'sha256-hs1ONpsOtb1fRyMK3ihtdEEVf5DDFOk+sKx4qBnzE9I='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://img.youtube.com; font-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
@@ -150,6 +150,8 @@
   .case-shots figcaption, .case-shot-wide figcaption{margin-top:var(--s2); font-size:var(--t-sm); color:var(--ink-2);}
   .case-shot-wide{margin-block:var(--s4);}
   .case-shot-wide img{width:100%; height:auto; border-radius:var(--radius); border:1px solid var(--rule);}
+  .case-shot-narrow{max-width:560px;}
+  .case-followup{margin-top:var(--s5);}
   @media (max-width:640px){ .case-shots{grid-template-columns:minmax(0,1fr);} .case-shots figure:last-child img{max-width:260px;} }
 
   .credits{background:var(--surface); border:1px solid var(--rule); border-radius:var(--radius); padding:var(--s5) var(--s5) var(--s3);}
@@ -1027,23 +1029,23 @@
     },
     {
       id: "slipledger", title: "Slip Ledger", category: "web",
-      tagline: "See what moved between two schedule updates, and whether anyone explained why.",
+      tagline: "Compares two versions of a public schedule: what moved, by how much, and whether the owner recorded a reason.",
       status: "Live", year: "2026", tags: ["React", "TypeScript", "Vite", "Vitest", "MCP"],
-      description: "A web app I built in my own project time. It compares two versions of a schedule and shows what moved, by how much, and whether a reason was recorded.",
+      description: "A web app I built in my own time. It compares two versions of a public schedule and shows what moved, by how much, and whether the owner recorded a reason, across two real public data sources.",
       systems: [
-        "Compares any two of New York City's Capital Projects Dashboard reports, using real public data from NYC Open Data",
-        "Compares task-level construction programmes from JSON or CSV, with critical path, finish drivers and predecessor changes",
-        "Ships an MCP server so Claude can answer questions about the schedules from the same tested engine"
+        "Two real public data sources in one tool: the NYC Capital Projects Dashboard and the UK Government Major Projects Portfolio",
+        "Shareable links to every comparison and project",
+        "An MCP server so an AI assistant can query the same computed figures"
       ],
       metrics: [
-        { v: "6,007", l: "updates matched to NYC's own published variance" },
-        { v: "29%", l: "of slips since 2024 with no reason recorded" },
-        { v: "87", l: "Vitest tests in strict TypeScript" }
+        { v: "29%", l: "of NYC slips since January 2024 with no reason recorded" },
+        { v: "12", l: "UK projects whose narrative gives last year's end date" },
+        { v: "14,194", l: "checks matching NYC's published variance" }
       ],
       links: [
         { label: "Live app", href: "https://jaygoneelz.github.io/slip-ledger/" },
-        { label: "Source", href: "https://github.com/jaygoneelz/slip-ledger" },
-        { label: "Example: January vs May 2026", href: "https://jaygoneelz.github.io/slip-ledger/?from=202601&to=202605&item=DDC-4180" }
+        { label: "Source code (MIT)", href: "https://github.com/jaygoneelz/slip-ledger" },
+        { label: "Example: a UK project comparison", href: "https://jaygoneelz.github.io/slip-ledger/?data=uk&from=202503&to=202603&item=MOD_0056_2122-Q3" }
       ]
     }
   ];
@@ -1174,34 +1176,39 @@
 
   const CASES = {
     slipledger: `<div class="case">
-      <h3>The problem</h3>
-      <p>When a new version of a schedule is published, the dates that moved sit among hundreds that didn't, and it is hard to see which changes came with an explanation. I wanted a tool that answers two questions for any pair of updates: what moved, and did anyone say why?</p>
-      <h3>What it found</h3>
-      <p>Comparing New York City's May 2026 Capital Projects Dashboard report with January 2026:</p>
+      <h3>What it does</h3>
+      <p>Pick a data source from the Data menu and any two versions of its schedule, and Slip Ledger shows which projects moved, by how much, and whether the owner recorded a reason. Every comparison and project has its own shareable link.</p>
       <ul class="highlights">
-        <li>357 projects are now forecast to finish later, with a median slip of 133 days.</li>
-        <li>69 of them (19%) have no reason recorded.</li>
-        <li>Across all eight report-to-report updates since the city started collecting reasons, from January 2024 to May 2026, 994 of 3,406 slips (29%) had no reason.</li>
-        <li>The largest single unexplained slip was NYPL pedestrian improvements, which moved 1,098 days in one report.</li>
+        <li><strong>NYC Capital Projects Dashboard</strong>, from NYC Open Data.</li>
+        <li><strong>UK Government Major Projects Portfolio</strong>, from GOV.UK (NISTA): four annual returns, 2022-23 to 2025-26.</li>
       </ul>
-      <h3>How it works</h3>
-      <p>By default it runs on real public data from NYC Open Data. Pick any two of the city's reports and it lists the projects whose completion dates moved, by how much, and whether the agency recorded a reason. Every comparison and project has its own shareable link, and a weekly GitHub Actions run refreshes the data and redeploys the site.</p>
-      <p>A second mode compares task-level construction programmes loaded as JSON or CSV, showing the critical path, what drives the finish date, and changes to predecessors.</p>
-      <p>It also ships an MCP server, so Claude can answer questions about the schedules using the same tested engine as the app.</p>
-      <h3>Engineering decisions</h3>
+      <h3>What it found in New York</h3>
       <ul class="highlights">
-        <li><strong>Checked against the source.</strong> My computed changes match NYC's own published variance for all 6,007 report-to-report updates.</li>
-        <li><strong>A fair test for unexplained.</strong> A slip only counts as unexplained when NYC was collecting reasons at the time, so gaps from before the city asked for reasons are not counted.</li>
-        <li><strong>One review model, an adapter per source.</strong> City reports and construction programmes feed the same source-agnostic model, so both modes share the same review screens and engine.</li>
-        <li><strong>Accessible and tested.</strong> Keyboard navigation and WCAG 2.1 AA with a clean axe scan from 375px to 1440px, strict TypeScript, 87 Vitest tests, and five architecture decision records in the repository.</li>
+        <li>Between the January and May 2026 reports, 357 projects are forecast to finish later, with a median slip of 133 days. 69 of them had no reason recorded.</li>
+        <li>Since the city began collecting reasons in January 2024, 994 of 3,406 slips (29%) had no reason.</li>
+      </ul>
+      <h3>What it found in the UK</h3>
+      <ul class="highlights">
+        <li>In the 2025-26 return, 65 of 189 projects have a later end date, with a median slip of 467 days.</li>
+        <li>For 12 of them (11 Ministry of Defence, 1 Home Office), the department's narrative says the end date "remained the same" and gives last year's date, while the published date is later. Land ISTAR's narrative says 31/12/2027, and its published date is 02/05/2033.</li>
+        <li>None of the earlier returns has this disagreement between narrative and published date.</li>
+      </ul>
+      <p class="case-followup">I shared it with oversight bodies and newsrooms in New York and the UK. The New York State Comptroller's NYC office replied that they will review it and give feedback.</p>
+      <h3>How it's built</h3>
+      <ul class="highlights">
+        <li>Vite, React and TypeScript in strict mode, with plain CSS and 117 Vitest tests.</li>
+        <li>Day counts match NYC's published variance on all 14,194 consecutive-report checks.</li>
+        <li>An MCP server built on the official TypeScript SDK, so an AI assistant can query the same computed figures the app shows.</li>
+        <li>axe-core WCAG 2.1 AA clean, full keyboard navigation, and it works from 375px to 1440px.</li>
+        <li>Open source under the MIT licence.</li>
       </ul>
       <h3>Screenshots</h3>
-      <figure class="case-shot-wide"><img src="images/slip-ledger-overview.jpg" alt="Slip Ledger comparing NYC's January and May 2026 reports: an impact summary showing 357 projects finishing later, 69 with no reason given and a median slip of 133 days, a plain-English summary, the largest unexplained slips, and a schedule chart" loading="lazy" width="1440" height="900"><figcaption>The overview for January against May 2026.</figcaption></figure>
+      <figure class="case-shot-wide"><img src="images/slip-ledger-overview.jpg" alt="Slip Ledger comparing NYC's January and May 2026 reports: 357 projects finishing later, 69 later with no reason given, a median slip of 133 days, a plain-English summary and a schedule chart" loading="lazy" width="1440" height="900"><figcaption>New York: January against May 2026.</figcaption></figure>
       <div class="case-shots">
-        <figure><img src="images/slip-ledger-unexplained-slip.jpg" alt="A selected project, the Asser Levy Recreation Center HVAC reconstruction, whose forecast completion moved 947 days later with no reason recorded, shown in the change list, the schedule chart and a field-by-field comparison" loading="lazy" width="1440" height="900"><figcaption>One project's unexplained 947-day slip, with its forecast history.</figcaption></figure>
-        <figure><img src="images/slip-ledger-mobile.jpg" alt="The impact summary and plain-English summary on a phone screen 375 pixels wide" loading="lazy" width="750" height="1624"><figcaption>The same summary at 375px.</figcaption></figure>
+        <figure><img src="images/slip-ledger-uk-mismatch.jpg" alt="The UK comparison of the 2024-25 and 2025-26 returns: 65 projects with a later end date, 12 where the narrative gives last year's date, a median slip of 467 days, and Land ISTAR selected in the change list and schedule chart" loading="lazy" width="1440" height="900"><figcaption>UK: projects where the narrative and the published end date disagree.</figcaption></figure>
+        <figure><img src="images/slip-ledger-mobile.jpg" alt="The New York impact summary and plain-English summary on a phone screen 375 pixels wide" loading="lazy" width="750" height="1624"><figcaption>The summary at 375px.</figcaption></figure>
       </div>
-      <figure class="case-shot-wide"><img src="images/slip-ledger-critical-path.jpg" alt="Construction programme mode on a sample programme: steel fabrication and delivery finishes 14 days later and becomes critical, pushing the project finish, with the affected successor tasks listed" loading="lazy" width="1440" height="900"><figcaption>Construction programme mode, showing a task that now drives the finish.</figcaption></figure>
+      <figure class="case-shot-wide case-shot-narrow"><img src="images/slip-ledger-mcp.jpg" alt="An MCP client calling the compare_uk_returns tool for the Ministry of Defence, which returns counts and, for each project, the published end dates before and after alongside the narrative sentence" loading="lazy" width="1108" height="1213"><figcaption>The MCP server answering a question about the UK returns.</figcaption></figure>
     </div>`,
     jobsdashboard: `<div class="case">
       <h3>The problem</h3>
