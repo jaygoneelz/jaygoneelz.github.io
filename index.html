@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="images/favicon-180.png">
 
 <!-- script-src pins each inline script by sha256: run tools/csp-hashes.py after editing one -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SuV4XpseOLbyVe0mn9GNXoClIxQC01DZ+5gJBd1NbuE=' 'sha256-uE5OBGj0iQwlh7rUpURwoY7W6HuTV1fU36AiGfXa68w=' 'sha256-hs1ONpsOtb1fRyMK3ihtdEEVf5DDFOk+sKx4qBnzE9I='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://img.youtube.com; font-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SuV4XpseOLbyVe0mn9GNXoClIxQC01DZ+5gJBd1NbuE=' 'sha256-uE5OBGj0iQwlh7rUpURwoY7W6HuTV1fU36AiGfXa68w=' 'sha256-mlzz6LGWtMjqS7yomYz+59q4m2DQqRavbIapuDB9ebM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://img.youtube.com; font-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
@@ -1015,7 +1015,9 @@
       systems: [
         "A daily GitHub Actions run starts each scraper in its own process; if one source fails it keeps the previous day's data and the app flags it, so the others are unaffected",
         "Collects only from public employer job-board feeds, the official Reed API, the NHS Jobs feed and 26 university job feeds, and skips any site that forbids automated access",
-        "CV matching runs entirely in the browser with pdf.js and mammoth: the file is never uploaded, and only the extracted skills and level are kept",
+        "CV matching runs entirely in the browser with pdf.js and mammoth: the file is never uploaded, and only the extracted skills, level and a numeric fingerprint of the CV are kept",
+        "Ranks roles by what the work involves, not just shared keywords: the daily run fingerprints every advert with the all-MiniLM-L6-v2 model, and the same model runs on the CV in the browser",
+        "Warns when an advert asks for more years than the CV shows, and a Not for me button with a reason moves similar roles down",
         "Salary and sponsor checks against the Home Office register, and duplicate adverts posted in many towns merged into one listing",
         "Application tracker with follow-up reminders and CSV export, share links to single roles, RSS feeds, and offline support as an installable app",
         "Automated test suite covering the scrapers and the matching logic"
@@ -1024,6 +1026,7 @@
       code: [
         { label: "Daily pipeline runner", file: "run_all.py", href: "https://github.com/jaygoneelz/jobs-dashboard/blob/main/scrapers/run_all.py" },
         { label: "In-browser CV matching", file: "match.js", href: "https://github.com/jaygoneelz/jobs-dashboard/blob/main/docs/match.js" },
+        { label: "Matching by meaning in the browser", file: "meaning.js", href: "https://github.com/jaygoneelz/jobs-dashboard/blob/main/docs/lib/meaning.js" },
         { label: "Scheduled workflow", file: "update.yml", href: "https://github.com/jaygoneelz/jobs-dashboard/blob/main/.github/workflows/update.yml" }
       ]
     },
@@ -1040,7 +1043,7 @@
       metrics: [
         { v: "29%", l: "of NYC slips since January 2024 with no reason recorded" },
         { v: "12", l: "UK projects whose narrative gives last year's end date" },
-        { v: "14,194", l: "checks matching NYC's published variance" }
+        { v: "6,007", l: "NYC project updates matching the city's published variance" }
       ],
       links: [
         { label: "Live app", href: "https://jaygoneelz.github.io/slip-ledger/" },
@@ -1197,7 +1200,7 @@
       <h3>How it's built</h3>
       <ul class="highlights">
         <li>Vite, React and TypeScript in strict mode, with plain CSS and 117 Vitest tests.</li>
-        <li>Day counts match NYC's published variance on all 14,194 consecutive-report checks.</li>
+        <li>Day counts match NYC's published variance on all 6,007 project updates between consecutive reports.</li>
         <li>An MCP server built on the official TypeScript SDK, so an AI assistant can query the same computed figures the app shows.</li>
         <li>axe-core WCAG 2.1 AA clean, full keyboard navigation, and it works from 375px to 1440px.</li>
         <li>Open source under the MIT licence.</li>
@@ -1220,7 +1223,7 @@
       <h3>Key decisions and trade-offs</h3>
       <ul class="highlights">
         <li><strong>Free data sources only.</strong> I removed Adzuna when it needed a paid plan, and kept the free Reed API, employer job-board feeds, the NHS Jobs feed and 26 university feeds. Sites that forbid automated access are never read. The trade-off is fewer listings than a paid aggregator would give.</li>
-        <li><strong>The CV never leaves the browser.</strong> pdf.js and mammoth read it on the device, only the extracted skills and level are kept, and Remove CV clears them. With no server and no accounts, saved lists live in one browser rather than syncing between devices.</li>
+        <li><strong>The CV never leaves the browser.</strong> pdf.js and mammoth read it on the device, only the extracted skills, level and a numeric fingerprint of it are kept, and Remove CV clears them. With no server and no accounts, saved lists live in one browser rather than syncing between devices.</li>
         <li><strong>Each scraper is isolated.</strong> The daily run starts each one in its own process with a time limit. If one fails, its dashboard keeps the previous day's data and is marked as not refreshed, the others carry on, and the run is marked failed so GitHub emails me.</li>
         <li><strong>Three apps merged into one, with a view toggle.</strong> I compared this with a wrapper page around the three sites and with one merged feed filtered by region. The toggle kept each dashboard's own view while giving one link, one CV and one saved list. It cost a shared job format and a careful move, including carrying over the lists people had already saved in the old apps.</li>
       </ul>
@@ -1232,6 +1235,14 @@
         <li>made the daily run rebase before pushing, so a push during the run can't lose the update</li>
         <li>merged copies of the same advert posted in many towns, and dropped expired Reed listings</li>
         <li>added Gibraltar roles, and a fourth UK jobs view for people who don't need sponsorship</li>
+      </ul>
+      <h3>Matching by meaning</h3>
+      <p>Matching on skill words ranked roles by shared keywords rather than by how close the work was. Before changing it, I built an evaluation set: roles graded as a good fit, a stretch or not a fit for sample CVs, judged without knowing which method found them. I compared the new ranking against the old keyword matching on that set, and the match cut-offs come from those judged fits.</p>
+      <ul class="highlights">
+        <li>The daily run gives every advert a fingerprint with the all-MiniLM-L6-v2 model. The browser runs the same model on the CV, from the app's own files, so the CV is still never uploaded.</li>
+        <li>It is on by default, costs about 20 MB on first use, stays off when the browser's data saver is on, and can be switched off.</li>
+        <li>Adverts that ask for more years than the CV shows are marked down and flagged.</li>
+        <li>Not for me hides a role with a reason, such as too senior or wrong location, and similar roles move down the list.</li>
       </ul>
       <h3>Screenshots</h3>
       <div class="case-shots">
