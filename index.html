@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="images/favicon-180.png">
 
 <!-- script-src pins each inline script by sha256: run tools/csp-hashes.py after editing one -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SuV4XpseOLbyVe0mn9GNXoClIxQC01DZ+5gJBd1NbuE=' 'sha256-uE5OBGj0iQwlh7rUpURwoY7W6HuTV1fU36AiGfXa68w=' 'sha256-nhGZK9j1h5bgJzVs4+HNw81Fa+8frvjRLKDEMGBT4i8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://img.youtube.com; font-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OhcuFus5R5zjUzU0bEQRG5qyfPPp0TfTcDUcZsxHR4c=' 'sha256-uE5OBGj0iQwlh7rUpURwoY7W6HuTV1fU36AiGfXa68w=' 'sha256-0YtVlvMCnYquT6eESdYRWJb4QJgnPZ18/wAj8gGY6tM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://img.youtube.com; font-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
@@ -36,7 +36,7 @@
     const h = location.hash.slice(1);
     const t = q === 'games' || q === 'software' ? q
       : h === 'games' || h === 'software' ? h
-      : h === 'jobs-dashboard' || h === 'slip-ledger' ? 'software' : '';
+      : h === 'jobs-dashboard' || h === 'slip-ledger' || h === 'market-atlas' ? 'software' : '';
     if (t) document.documentElement.setAttribute('data-track', t);
   })();
   try {
@@ -422,7 +422,7 @@
         <h2 id="xpTitle">Experience</h2>
         <p class="t-neutral">Game designer turned developer. I spent three years in commercial mobile games, leading design on RADDX Racing Metaverse (1M+ downloads) and Hurley Super Surfer, then doing development and technical art on a client mobile title at OFGA Multimedia. I now build C++17/OpenGL games, Unity gameplay systems and editor tooling, and data-heavy web apps such as Jobs Dashboard. MSc Computer Games Technology with VR, City St George's, University of London.</p>
         <p class="t-games">Game designer turned gameplay programmer. I spent three years in commercial mobile games, leading design on RADDX Racing Metaverse (1M+ downloads) and Hurley Super Surfer, then doing development and technical art on a client mobile title at OFGA Multimedia. I now build C++17/OpenGL games, Unity gameplay systems and editor tooling. MSc Computer Games Technology with VR, City St George's, University of London.</p>
-        <p class="t-software">Interactive software developer. I design and build data-heavy web apps and tools, most recently Slip Ledger, which compares public schedule reports from New York City and the UK government, and Jobs Dashboard, a job search app with a daily data pipeline. I use AI tools for debugging and review. Before that, three years shipping commercial mobile products at ChennaiGames Studio and OFGA Multimedia. MSc Computer Games Technology with VR, City St George's, University of London.</p>
+        <p class="t-software">Interactive software developer. I design and build data-heavy web apps and tools, most recently Market Atlas, a daily PySpark and SQL pipeline that joins UK public construction tenders to the company register and proposes sales actions, Slip Ledger, which compares public schedule reports from New York City and the UK government, and Jobs Dashboard, a job search app with a daily data pipeline. I use AI tools for debugging and review. Before that, three years shipping commercial mobile products at ChennaiGames Studio and OFGA Multimedia. MSc Computer Games Technology with VR, City St George's, University of London.</p>
       </div>
       <div class="xp-grid">
         <div>
@@ -1050,6 +1050,33 @@
         { label: "Source code (MIT)", href: "https://github.com/jaygoneelz/slip-ledger" },
         { label: "Example: a UK project comparison", href: "https://jaygoneelz.github.io/slip-ledger/?data=uk&from=202503&to=202603&item=MOD_0056_2122-Q3" }
       ]
+    },
+    {
+      id: "marketatlas", title: "Market Atlas", category: "web",
+      tagline: "Joins UK public construction tenders and awards to Companies House every day, scores them for a supplier, and proposes sales actions for a person to approve.",
+      status: "Live", year: "2026", tags: ["PySpark", "dbt", "DuckDB", "React", "TypeScript", "MCP"],
+      description: "A data pipeline and web app I built in my own time. Every morning it reads newly published UK public construction notices, matches the winners to the Companies House register, scores each opportunity for a fictional building-products supplier, and puts proposed actions in a queue for a person to approve. The supplier's CRM is synthetic; the market data is real.",
+      systems: [
+        "PySpark and dbt on DuckDB, from raw procurement notices to scored opportunities, with 64 data tests",
+        "A daily agent on GitHub Actions that keeps the last good data when a source is down, with a hash-chained approval log",
+        "A web app with a territory map and approval queue, and an MCP server so an AI assistant can query the same data"
+      ],
+      metrics: [
+        { v: "99.3%", l: "supplier-match precision on a blind test against company numbers" },
+        { v: "2,741", l: "construction projects from 39,704 notices in three months" },
+        { v: "37%", l: "of projects carrying only a generic construction code" }
+      ],
+      links: [
+        { label: "Live app", href: "https://jaygoneelz.github.io/market-atlas/" },
+        { label: "Source code (MIT)", href: "https://github.com/jaygoneelz/market-atlas" },
+        { label: "Board memo (PDF)", href: "https://github.com/jaygoneelz/market-atlas/blob/main/docs/board-memo.pdf" }
+      ],
+      code: [
+        { label: "Paging that survives Contracts Finder cutting results short", file: "ocds.py", href: "https://github.com/jaygoneelz/market-atlas/blob/main/atlas/ingest/ocds.py" },
+        { label: "Supplier matching in PySpark", file: "resolve.py", href: "https://github.com/jaygoneelz/market-atlas/blob/main/atlas/spark/resolve.py" },
+        { label: "Opportunity scoring in dbt", file: "fct_opportunity_scores.sql", href: "https://github.com/jaygoneelz/market-atlas/blob/main/dbt/models/decide/fct_opportunity_scores.sql" },
+        { label: "Hash-chained approval log", file: "audit.py", href: "https://github.com/jaygoneelz/market-atlas/blob/main/atlas/agent/audit.py" }
+      ]
     }
   ];
 
@@ -1060,7 +1087,7 @@
     lablockdown:   { track: ['games'], featured: { games: 3 }, role: 'Solo project' },
     hurley:        { track: ['games'], role: 'Game designer' },
     mrracer:       { track: ['games'], role: 'Car and environment art' },
-    forklift:      { track: ['games', 'software'], featured: { software: 4 }, role: 'Solo project',
+    forklift:      { track: ['games', 'software'], featured: { software: 5 }, role: 'Solo project',
                      tagline: { software: 'Installable web app in one HTML file: live delivery routing with Leaflet and OSRM, offline support, and every tunable value in one CFG object.' },
                      highlight: { software: /Leaflet|Progressive Web App|CFG/ } },
     sideshooter:   { track: ['games'], role: 'Solo project' },
@@ -1068,10 +1095,12 @@
     arkcorebreach: { track: ['games'], role: 'Solo project, coursework' },
     drivecircuit:  { track: ['games'], role: 'Solo project, coursework' },
     trafalgar:     { track: ['games'], role: 'Gameplay and puzzle design, group project' },
-    aut:           { track: ['software'], featured: { software: 3 }, role: 'Solo project, MSc research' },
-    slipledger:    { track: ['software'], featured: { software: 1 }, role: 'Solo project', slug: 'slip-ledger', features: false, cardLinks: 2, hideMedia: true,
+    aut:           { track: ['software'], featured: { software: 4 }, role: 'Solo project, MSc research' },
+    slipledger:    { track: ['software'], featured: { software: 2 }, role: 'Solo project', slug: 'slip-ledger', features: false, cardLinks: 2, hideMedia: true,
                      image: { src: 'images/slip-ledger-overview.jpg', alt: 'Slip Ledger comparing New York City capital project reports from January and May 2026' } },
-    jobsdashboard: { track: ['software'], featured: { software: 2 }, role: 'Solo project', slug: 'jobs-dashboard',
+    marketatlas:   { track: ['software'], featured: { software: 1 }, role: 'Solo project', slug: 'market-atlas', features: false, cardLinks: 2, hideMedia: true,
+                     image: { src: 'images/market-atlas-overview.jpg', alt: 'Market Atlas overview: 29 opportunities hold 51% of the weighted score, with headline figures for projects, market potential, CRM coverage and supplier matching' } },
+    jobsdashboard: { track: ['software'], featured: { software: 3 }, role: 'Solo project', slug: 'jobs-dashboard',
                      image: { src: 'images/jobs-dashboard-cover.jpg', alt: 'Jobs Dashboard split view: a list of matched roles beside the selected role, with the skills from the CV that match it' } }
   };
   const GRID_ORDER = ['hurley', 'mrracer', 'forklift', 'sideshooter', 'bounce', 'arkcorebreach', 'drivecircuit', 'trafalgar'];
@@ -1178,6 +1207,42 @@
   });
 
   const CASES = {
+    marketatlas: `<div class="case">
+      <h3>The problem</h3>
+      <p>UK public construction work is published openly on Find a Tender and Contracts Finder, but the data is awkward. The same project can appear on both sites under two procurement regimes, most winning suppliers are named without a company number, a large share of notices carry only a generic construction code, and framework ceilings look like contract values. I wanted to work through those problems, then take the step that matters to a sales team: joining the market to a CRM to show where effort should go and what the CRM is missing.</p>
+      <h3>Who it's for</h3>
+      <p>The sales team of a building-products supplier. I set it up for a fictional one, Fernbrook Building Products, with a generated CRM of 300 reps, so every page says which figures are real public data and which are synthetic.</p>
+      <h3>My role</h3>
+      <p>Solo. I scoped it as a deployment for that supplier, built the PySpark and dbt pipeline, the scoring and territory analysis, the daily agent on GitHub Actions, the web app and the MCP server, and wrote the board memo and an eight-week plan for rolling it out with a real team. The design notes and a dated decision log are public in the repository.</p>
+      <h3>Key decisions and trade-offs</h3>
+      <ul class="highlights">
+        <li><strong>Matching measured, not assumed.</strong> Only 30% of award rows carry a company number. I hid the number on the 463 suppliers that have one and matched them blind on name and postcode: 404 of 407 automatic links were right (99.3%). Weaker matches go to a review band and are flagged "verify first" in the agent's proposals.</li>
+        <li><strong>Every scoring weight written down.</strong> Score is value × materials share × chance of winning × product fit. Each weight is a seed file with its reason beside it, framework ceilings count at a quarter, and values of £100m or more are flagged to confirm scope.</li>
+        <li><strong>The agent proposes, a person decides.</strong> It never contacts anyone or writes to the CRM. Approvals and rejections go into a hash-chained log, so changing an earlier line breaks the chain, and the site re-checks it in the browser. A rejection needs a reason.</li>
+        <li><strong>A bounded rebalance.</strong> Potential per rep varies 104× between the best- and worst-served territories in the synthetic CRM. Rather than the full proportional move, it proposes moving 47 of 300 reps to bring that to 39×, because three months of public-sector data is too thin to move people on.</li>
+      </ul>
+      <h3>What I found in the data</h3>
+      <ul class="highlights">
+        <li>Contracts Finder's search API sometimes stops giving a next page part-way through a date range, with no error. My first fetch lost about one in six of its notices this way. The fetcher now asks for one day at a time and asks again, in halves, for any window that ends on a full page.</li>
+        <li>37% of construction projects carry only a generic construction code, so product fit also reads the notice text, and when the code and text can't tell product lines apart it says "several" rather than guessing.</li>
+        <li>On 1 December 2026, only 9 of the 21 must-win tenders not yet awarded were still open; 6 had closed and were waiting for an award. That turned "open tender" into "not yet awarded" everywhere, because a closed tender is a question of who will win, not a bid.</li>
+      </ul>
+      <h3>How it's built</h3>
+      <ul class="highlights">
+        <li>PySpark 4 for cleaning and supplier matching, dbt on DuckDB for the models, with 64 data and unit tests and 74 Python tests.</li>
+        <li>A GitHub Actions agent that runs every morning, keeps each source's last good data if it fails, and keeps its state on a release so it never commits to the repository.</li>
+        <li>React and TypeScript, 41 unit tests, and 25 Playwright tests including axe-core WCAG 2.1 AA checks on every page and at phone width.</li>
+        <li>A read-only MCP server with nine tools, for questions like "which must-win projects in Manchester have no CRM contact?"</li>
+        <li>Open source under the MIT licence, with a data-licence attribution file.</li>
+      </ul>
+      <h3>Screenshots</h3>
+      <figure class="case-shot-wide"><img src="images/market-atlas-overview.jpg" alt="Market Atlas overview: 29 opportunities hold 51% of the weighted score; 2,741 projects, £4.26bn market potential, 41% of award winners in the synthetic CRM, 99.3% supplier-match precision, potential per rep 104× to 39×, 66 proposed actions" loading="lazy" width="1440" height="900"><figcaption>The overview for September to November 2026.</figcaption></figure>
+      <div class="case-shots">
+        <figure><img src="images/market-atlas-territories.jpg" alt="Territory view: a map of UK regions shaded by market potential per rep, beside a table of reps now, proposed reps and potential per rep for each region" loading="lazy" width="1440" height="900"><figcaption>Potential per rep by region, before and after the proposed move.</figcaption></figure>
+        <figure><img src="images/market-atlas-phone.jpg" alt="The overview on a phone screen 375 pixels wide, with the synthetic CRM notice and headline figures" loading="lazy" width="750" height="1624"><figcaption>The overview at 375px.</figcaption></figure>
+      </div>
+      <figure class="case-shot-wide"><img src="images/market-atlas-actions.jpg" alt="The proposed actions queue: tender briefs for named reps with value, materials potential, chance of winning and product fit, flags such as framework value and confirm scope, a link to the public notice, and Approve and Reject buttons" loading="lazy" width="1440" height="900"><figcaption>The agent's proposals, each waiting for a person to approve or reject.</figcaption></figure>
+    </div>`,
     slipledger: `<div class="case">
       <h3>What it does</h3>
       <p>Pick a data source from the Data menu and any two versions of its schedule, and Slip Ledger shows which projects moved, by how much, and whether the owner recorded a reason. Every comparison and project has its own shareable link.</p>
