@@ -1,0 +1,9 @@
+Third-party libraries used by this site, served unmodified apart from removed source-map comments.
+
+Lenis 1.3.32
+https://github.com/darkroomengineering/lenis
+MIT License, Copyright (c) darkroom.engineering
+
+GSAP 3.15.1 (gsap.min.js, ScrollTrigger.min.js)
+https://gsap.com
+Standard "no charge" license: https://gsap.com/standard-license

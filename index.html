@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="images/favicon-180.png">
 
 <!-- script-src pins each inline script by sha256: run tools/csp-hashes.py after editing one -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OhcuFus5R5zjUzU0bEQRG5qyfPPp0TfTcDUcZsxHR4c=' 'sha256-uE5OBGj0iQwlh7rUpURwoY7W6HuTV1fU36AiGfXa68w=' 'sha256-3UE1RCDSaGMriRY2harzR9Xa7tVUHX9KRILuKdCOIp4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://img.youtube.com; font-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-T5DEylFeRV99EQM5B0oBK6CuHR94KI+9jxPEybQilBc=' 'sha256-uE5OBGj0iQwlh7rUpURwoY7W6HuTV1fU36AiGfXa68w=' 'sha256-KpV/ovLYSJ0tW1iOUaHSvLY0Y/1eI4JCULklDedl8wY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://img.youtube.com; font-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
@@ -39,6 +39,10 @@
       : h === 'jobs-dashboard' || h === 'slip-ledger' || h === 'market-atlas' ? 'software' : '';
     if (t) document.documentElement.setAttribute('data-track', t);
   })();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('motion-pending');
+    setTimeout(() => document.documentElement.classList.remove('motion-pending'), 2500);
+  }
   try {
     const t = localStorage.getItem('theme');
     if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
@@ -75,6 +79,11 @@
   *, *::before, *::after{box-sizing:border-box;}
   html{scroll-behavior:smooth; -webkit-text-size-adjust:100%;}
   @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} }
+  html.motion-pending .hero-grid > div > *, html.motion-pending .credits{opacity:0;}
+  html.lenis{scroll-behavior:auto;}
+  html.lenis, html.lenis body{height:auto;}
+  .lenis.lenis-stopped{overflow:clip;}
+  .lenis [data-lenis-prevent]{overscroll-behavior:contain;}
   body{margin:0; background:var(--paper); color:var(--ink); font-family:"Archivo", system-ui, sans-serif; font-size:var(--t-base); line-height:1.6; font-variation-settings:"wdth" 100;}
   body.modal-open{overflow:hidden;}
   h1, h2, h3, h4, p, ul, dl, figure{margin:0;}
@@ -569,7 +578,7 @@
             <li>Custom URP shader simulating protanopia, deuteranopia and tritanopia live in the Editor, matching reference data to a colour deviation of 0.0000 at about 420fps.</li>
             <li>Whole-scene accessibility scanner with JSON export; fixing an N+1 rendering regression made it 8.6× faster (4.3s down to 499ms per 1,000 elements).</li>
             <li>Evaluated against two independently made Unity games using a labelled ground-truth benchmark and a reproducible Python scoring script: precision 0.92, recall 1.00, F1 0.96.</li>
-            <li>Released as an MIT-licensed, one-click-import Unity package with unit and integration tests.</li>
+            <li>Released as a one-click-import Unity package with unit and integration tests.</li>
           </ul>
         </div>
         <div class="resume-item">
@@ -602,7 +611,7 @@
           </ul>
         </div>
         <div class="resume-item">
-          <div class="resume-item-head"><span>8-Bit Bounce: 3D Platformer</span><span class="resume-date">2025</span></div>
+          <div class="resume-item-head"><span>8-Bit Bounce: 3D Platformer</span><span class="resume-date">2025–26</span></div>
           <div class="resume-item-sub">Personal project, C++17, OpenGL, Bullet Physics, Three.js / WebGL</div>
           <ul class="resume-bullets">
             <li>A single-level 3D platformer with movement, jumping, moving platforms, scoring, health and a survival timer, built by extending an engine template with custom collision and HUD systems.</li>
@@ -908,7 +917,7 @@
         "Automated whole-scene accessibility scanner, JSON-exporting; fixed an N+1 rendering regression for an 8.6x speed-up (4.3s → 499ms per 1,000-element scan)",
         "Global TMP font scaler with revertible caching and RectTransform overlap detection",
         "Validated via a labelled ground-truth benchmark and reproducible Python scoring script: Precision 0.917, Recall 1.000, F1 0.957",
-        "Packaged as an MIT-licensed, one-click-importable Unity package with unit and integration tests"
+        "Packaged as a one-click-importable Unity package with unit and integration tests"
       ],
       links: [{ label: "Repository", href: "https://github.com/jaygoneelz/AccessibilityUITester" }],
       metrics: [{ v: "8.6×", l: "faster scene scan" }, { v: "0.96", l: "F1 detection score" }, { v: "~420fps", l: "live CVD shader" }],
@@ -1075,7 +1084,7 @@
       ],
       links: [
         { label: "Live app", href: "https://jaygoneelz.github.io/slip-ledger/" },
-        { label: "Source code (MIT)", href: "https://github.com/jaygoneelz/slip-ledger" },
+        { label: "Source code", href: "https://github.com/jaygoneelz/slip-ledger" },
         { label: "Example: a UK project comparison", href: "https://jaygoneelz.github.io/slip-ledger/?data=uk&from=202503&to=202603&item=MOD_0056_2122-Q3" }
       ]
     },
@@ -1096,7 +1105,7 @@
       ],
       links: [
         { label: "Live app", href: "https://jaygoneelz.github.io/market-atlas/" },
-        { label: "Source code (MIT)", href: "https://github.com/jaygoneelz/market-atlas" },
+        { label: "Source code", href: "https://github.com/jaygoneelz/market-atlas" },
         { label: "Board memo (PDF)", href: "https://github.com/jaygoneelz/market-atlas/blob/main/docs/board-memo.pdf" }
       ],
       code: [
@@ -1261,7 +1270,7 @@
         <li>A GitHub Actions agent that runs every morning, keeps each source's last good data if it fails, and keeps its state on a release so it never commits to the repository.</li>
         <li>React and TypeScript, 41 unit tests, and 25 Playwright tests including axe-core WCAG 2.1 AA checks on every page and at phone width.</li>
         <li>A read-only MCP server with nine tools, for questions like "which must-win projects in Manchester have no CRM contact?"</li>
-        <li>Open source under the MIT licence, with a data-licence attribution file.</li>
+        <li>Source available under the PolyForm Noncommercial licence, with a data-licence attribution file.</li>
       </ul>
       <h3>Screenshots</h3>
       <figure class="case-shot-wide"><img src="images/market-atlas-overview.jpg" alt="Market Atlas overview: 29 opportunities hold 51% of the weighted score; 2,741 projects, £4.26bn market potential, 41% of award winners in the synthetic CRM, 99.3% supplier-match precision, potential per rep 104× to 39×, 66 proposed actions" loading="lazy" width="1440" height="900"><figcaption>The overview for September to November 2026.</figcaption></figure>
@@ -1296,7 +1305,7 @@
         <li>Day counts match NYC's published variance on all 6,007 project updates between consecutive reports.</li>
         <li>An MCP server built on the official TypeScript SDK, so an AI assistant can query the same computed figures the app shows.</li>
         <li>axe-core WCAG 2.1 AA clean, full keyboard navigation, and it works from 375px to 1440px.</li>
-        <li>Open source under the MIT licence.</li>
+        <li>Source available under the PolyForm Noncommercial licence.</li>
       </ul>
       <h3>Screenshots</h3>
       <figure class="case-shot-wide"><img src="images/slip-ledger-overview.jpg" alt="Slip Ledger comparing NYC's January and May 2026 reports: 357 projects finishing later, 69 later with no reason given, a median slip of 133 days, a plain-English summary and a schedule chart" loading="lazy" width="1440" height="900"><figcaption>New York: January against May 2026.</figcaption></figure>
@@ -1488,5 +1497,9 @@
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
 </script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="js/motion.js" defer></script>
 </body>
 </html>
