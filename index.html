@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="images/favicon-180.png">
 
 <!-- script-src pins each inline script by sha256: run tools/csp-hashes.py after editing one -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-T5DEylFeRV99EQM5B0oBK6CuHR94KI+9jxPEybQilBc=' 'sha256-uE5OBGj0iQwlh7rUpURwoY7W6HuTV1fU36AiGfXa68w=' 'sha256-JNYiToMurTQw/mpdWE8IcK71qqwJYof+Wki2+ODZf5E='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://img.youtube.com; font-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-T5DEylFeRV99EQM5B0oBK6CuHR94KI+9jxPEybQilBc=' 'sha256-uE5OBGj0iQwlh7rUpURwoY7W6HuTV1fU36AiGfXa68w=' 'sha256-A1wlBK+ETTFgny1+GwDDx3MvEmJXjYqUuhEIvT4BEuk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://img.youtube.com; font-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
@@ -1149,9 +1149,12 @@
     mrracer:       { track: ['games'], role: 'Car and environment art' },
     forklift:      { track: ['games', 'software'], featured: { software: 5 }, role: 'Solo project',
                      tagline: { software: 'Installable web app in one HTML file: live delivery routing with Leaflet and OSRM, offline support, and every tunable value in one CFG object.' },
-                     highlight: { software: /Leaflet|Progressive Web App|CFG/ } },
-    sideshooter:   { track: ['games'], role: 'Solo project' },
-    bounce:        { track: ['games'], role: 'Solo project' },
+                     highlight: { software: /Leaflet|Progressive Web App|CFG/ },
+                     image: { src: 'images/forklift-cover.jpg', alt: 'Three Forklift screens: the loading screen, the home screen with featured restaurants and flash deals, and a restaurant menu' } },
+    sideshooter:   { track: ['games'], role: 'Solo project',
+                     image: { src: 'images/sidescroller-shooter-cover.jpg', alt: 'Side Scroller Shooter in the browser: the player ship firing at two drones in the first sector, Outer Orbit' } },
+    bounce:        { track: ['games'], role: 'Solo project',
+                     image: { src: 'images/8bit-bounce-cover.jpg', alt: '8-Bit Bounce browser demo: the ball landing on platform two of the spiral, with health, platform, time and score shown at the top' } },
     arkcorebreach: { track: ['games'], role: 'Solo project, coursework' },
     drivecircuit:  { track: ['games'], role: 'Solo project, coursework' },
     trafalgar:     { track: ['games'], role: 'Gameplay and puzzle design, group project' },
