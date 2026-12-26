@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="images/favicon-180.png">
 
 <!-- script-src pins each inline script by sha256: run tools/csp-hashes.py after editing one -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-T5DEylFeRV99EQM5B0oBK6CuHR94KI+9jxPEybQilBc=' 'sha256-uE5OBGj0iQwlh7rUpURwoY7W6HuTV1fU36AiGfXa68w=' 'sha256-A1wlBK+ETTFgny1+GwDDx3MvEmJXjYqUuhEIvT4BEuk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://img.youtube.com; font-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-T5DEylFeRV99EQM5B0oBK6CuHR94KI+9jxPEybQilBc=' 'sha256-uE5OBGj0iQwlh7rUpURwoY7W6HuTV1fU36AiGfXa68w=' 'sha256-5REq8I2kJ3uXFx5XcKByEbdKB8Oq3WKzcbvq1hay+XY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://img.youtube.com; font-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
@@ -1142,9 +1142,11 @@
 
   // track: 'games' | 'software'; a project can list both, with its own tagline and featured slot per track
   const META = {
-    acf:           { track: ['games'], featured: { games: 1 }, role: 'Solo project' },
+    acf:           { track: ['games'], featured: { games: 1 }, role: 'Solo project',
+                     image: { src: 'images/acf-cover.jpg', alt: 'Action Combat Framework in Unity: the player squaring up to three enemy types in the combat arena, with the state machine debug panel showing the current state and available transitions' } },
     raddx:         { track: ['games'], featured: { games: 2 }, role: 'Game designer' },
-    lablockdown:   { track: ['games'], featured: { games: 3 }, role: 'Solo project' },
+    lablockdown:   { track: ['games'], featured: { games: 3 }, role: 'Solo project',
+                     image: { src: 'images/lab-lockdown-cover.jpg', alt: 'Lab Lockdown gameplay: a security drone lit by the flashlight in a dark lab, with two more drones behind it and the HUD showing wave 3, 13 enemies left, health and ammo' } },
     hurley:        { track: ['games'], role: 'Game designer' },
     mrracer:       { track: ['games'], role: 'Car and environment art' },
     forklift:      { track: ['games', 'software'], featured: { software: 5 }, role: 'Solo project',
@@ -1154,11 +1156,14 @@
     sideshooter:   { track: ['games'], role: 'Solo project',
                      image: { src: 'images/sidescroller-shooter-cover.jpg', alt: 'Side Scroller Shooter in the browser: the player ship firing at two drones in the first sector, Outer Orbit' } },
     bounce:        { track: ['games'], role: 'Solo project',
-                     image: { src: 'images/8bit-bounce-cover.jpg', alt: '8-Bit Bounce browser demo: the ball landing on platform two of the spiral, with health, platform, time and score shown at the top' } },
-    arkcorebreach: { track: ['games'], role: 'Solo project, coursework' },
-    drivecircuit:  { track: ['games'], role: 'Solo project, coursework' },
+                     image: { src: 'images/8bit-bounce-cover.jpg', alt: '8-Bit Bounce, the original C++ and OpenGL game: the ball on a green platform with red enemy blocks and a starry sky behind' } },
+    arkcorebreach: { track: ['games'], role: 'Solo project, coursework',
+                     image: { src: 'images/the-ark-cover.jpg', alt: 'The Ark: Core Breach in Unity: the reactor chamber in its red alarm state, with the reactor core and empty power sockets' } },
+    drivecircuit:  { track: ['games'], role: 'Solo project, coursework',
+                     image: { src: 'images/drive-circuit-cover.jpg', alt: 'Drive Circuit in third person: the red car on the spline track with yellow diamond pickups, and the speed, score and lap time HUD' } },
     trafalgar:     { track: ['games'], role: 'Gameplay and puzzle design, group project' },
-    aut:           { track: ['software'], featured: { software: 4 }, role: 'Solo project, MSc research' },
+    aut:           { track: ['software'], featured: { software: 4 }, role: 'Solo project, MSc research',
+                     image: { src: 'images/accessibility-ui-tester-cover.jpg', alt: 'Accessibility UI Tester running in the Unity Editor: the contrast meter flags a tab label as FAIL at 1.28:1 in a sample game menu, next to the tester window with colour blindness, low vision and font scale tools' } },
     slipledger:    { track: ['software'], featured: { software: 2 }, role: 'Solo project', slug: 'slip-ledger', features: false, cardLinks: 2, hideMedia: true,
                      image: { src: 'images/slip-ledger-overview.jpg', alt: 'Slip Ledger comparing New York City capital project reports from January and May 2026' } },
     marketatlas:   { track: ['software'], featured: { software: 1 }, role: 'Solo project', slug: 'market-atlas', features: false, cardLinks: 2, hideMedia: true,
