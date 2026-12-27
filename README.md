@@ -1,6 +1,6 @@
 # jaygoneelz.github.io
 
-My portfolio: games and software projects, case studies, CVs and playable browser builds. Live at [jaygoneelz.github.io](https://jaygoneelz.github.io/).
+My portfolio: games and software projects, case studies, CVs and playable browser builds. Live at [jayneel.dev](https://jayneel.dev/).
 
 It's a static site with no build step. Everything is in `index.html`, served by GitHub Pages.
 
