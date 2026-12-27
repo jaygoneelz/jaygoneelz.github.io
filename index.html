@@ -13,12 +13,12 @@
 <meta property="og:title" content="Jay Neelanarayanan, games and software developer">
 <meta property="og:description" content="Gameplay systems and four shipped mobile credits, plus data pipelines and data-heavy web apps. Games and software work in one portfolio.">
 <meta property="og:url" content="https://jaygoneelz.github.io/">
-<meta property="og:image" content="https://jaygoneelz.github.io/images/og-card.png">
+<meta property="og:image" content="https://jaygoneelz.github.io/images/og-card-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Jay Neelanarayanan, games and software developer in London, with his shipped credits">
+<meta property="og:image:alt" content="Jay Neelanarayanan, games and software developer in London, beside screenshots of Action Combat Framework, Market Atlas, Lab Lockdown and Slip Ledger">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://jaygoneelz.github.io/images/og-card.png">
+<meta name="twitter:image" content="https://jaygoneelz.github.io/images/og-card-v2.jpg">
 <meta name="twitter:title" content="Jay Neelanarayanan, games and software developer">
 <meta name="twitter:description" content="Gameplay systems and four shipped mobile credits, plus data pipelines and data-heavy web apps. Games and software work in one portfolio.">
 
@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="images/favicon-180.png">
 
 <!-- script-src pins each inline script by sha256: run tools/csp-hashes.py after editing one -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-T5DEylFeRV99EQM5B0oBK6CuHR94KI+9jxPEybQilBc=' 'sha256-uE5OBGj0iQwlh7rUpURwoY7W6HuTV1fU36AiGfXa68w=' 'sha256-hHkyFSRrrP7f7DAXreeluhhwCu2R3En/enpe/ai+NnU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://img.youtube.com; font-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-T5DEylFeRV99EQM5B0oBK6CuHR94KI+9jxPEybQilBc=' 'sha256-uE5OBGj0iQwlh7rUpURwoY7W6HuTV1fU36AiGfXa68w=' 'sha256-JcgImHdQUgk0HMIczUH8VbktgxINrhOSvxnB1nishTo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://img.youtube.com; font-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
@@ -1204,8 +1204,14 @@
   const newTab = '<span class="sr-only"> (opens in a new tab)</span>';
   const PLAY_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.5 13 8l-9 5.5z"/></svg>';
 
+  const WIDE = {'jobs-dashboard-desktop': 1440, 'jobs-dashboard-phone': 540, 'market-atlas-actions': 1440, 'market-atlas-overview': 1440, 'market-atlas-phone': 750, 'market-atlas-territories': 1440, 'slip-ledger-mcp': 1108, 'slip-ledger-mobile': 750, 'slip-ledger-overview': 1440, 'slip-ledger-uk-mismatch': 1440};
+  function srcset(src){
+    const base = src.replace(/\.jpg$/, '');
+    const w = WIDE[base.replace('images/', '')] || 1184;
+    return `${base}-480.webp 480w, ${base}-800.webp 800w, ${base}.webp ${w}w`;
+  }
   function coverHTML(p){
-    if (p.image) return `<img src="${p.image.src}" alt="${esc(p.image.alt)}" loading="lazy" width="1184" height="740">`;
+    if (p.image) return `<img src="${p.image.src}" srcset="${srcset(p.image.src)}" sizes="(max-width:600px) 100vw, (max-width:980px) 50vw, 40vw" alt="${esc(p.image.alt)}" loading="lazy" width="1184" height="740">`;
     if (p.videoId) return `<img src="${thumb(p.videoId)}" alt="" loading="lazy" width="480" height="360">`;
     return COVERS[p.id] || '';
   }
@@ -1317,12 +1323,12 @@
         <li>Source available under the PolyForm Noncommercial licence, with a data-licence attribution file.</li>
       </ul>
       <h3>Screenshots</h3>
-      <figure class="case-shot-wide"><img src="images/market-atlas-overview.jpg" alt="Market Atlas overview: 29 opportunities hold 51% of the weighted score; 2,741 projects, £4.26bn market potential, 41% of award winners in the synthetic CRM, 99.3% supplier-match precision, potential per rep 104× to 39×, 66 proposed actions" loading="lazy" width="1440" height="900"><figcaption>The overview for September to November 2026.</figcaption></figure>
+      <figure class="case-shot-wide"><img src="images/market-atlas-overview.jpg" srcset="images/market-atlas-overview-480.webp 480w, images/market-atlas-overview-800.webp 800w, images/market-atlas-overview.webp 1440w" sizes="(max-width:900px) 100vw, 900px" alt="Market Atlas overview: 29 opportunities hold 51% of the weighted score; 2,741 projects, £4.26bn market potential, 41% of award winners in the synthetic CRM, 99.3% supplier-match precision, potential per rep 104× to 39×, 66 proposed actions" loading="lazy" width="1440" height="900"><figcaption>The overview for September to November 2026.</figcaption></figure>
       <div class="case-shots">
-        <figure><img src="images/market-atlas-territories.jpg" alt="Territory view: a map of UK regions shaded by market potential per rep, beside a table of reps now, proposed reps and potential per rep for each region" loading="lazy" width="1440" height="900"><figcaption>Potential per rep by region, before and after the proposed move.</figcaption></figure>
-        <figure><img src="images/market-atlas-phone.jpg" alt="The overview on a phone screen 375 pixels wide, with the synthetic CRM notice and headline figures" loading="lazy" width="750" height="1624"><figcaption>The overview at 375px.</figcaption></figure>
+        <figure><img src="images/market-atlas-territories.jpg" srcset="images/market-atlas-territories-480.webp 480w, images/market-atlas-territories-800.webp 800w, images/market-atlas-territories.webp 1440w" sizes="(max-width:900px) 100vw, 900px" alt="Territory view: a map of UK regions shaded by market potential per rep, beside a table of reps now, proposed reps and potential per rep for each region" loading="lazy" width="1440" height="900"><figcaption>Potential per rep by region, before and after the proposed move.</figcaption></figure>
+        <figure><img src="images/market-atlas-phone.jpg" srcset="images/market-atlas-phone-480.webp 480w, images/market-atlas-phone.webp 750w" sizes="(max-width:900px) 100vw, 900px" alt="The overview on a phone screen 375 pixels wide, with the synthetic CRM notice and headline figures" loading="lazy" width="750" height="1624"><figcaption>The overview at 375px.</figcaption></figure>
       </div>
-      <figure class="case-shot-wide"><img src="images/market-atlas-actions.jpg" alt="The proposed actions queue: tender briefs for named reps with value, materials potential, chance of winning and product fit, flags such as framework value and confirm scope, a link to the public notice, and Approve and Reject buttons" loading="lazy" width="1440" height="900"><figcaption>The agent's proposals, each waiting for a person to approve or reject.</figcaption></figure>
+      <figure class="case-shot-wide"><img src="images/market-atlas-actions.jpg" srcset="images/market-atlas-actions-480.webp 480w, images/market-atlas-actions-800.webp 800w, images/market-atlas-actions.webp 1440w" sizes="(max-width:900px) 100vw, 900px" alt="The proposed actions queue: tender briefs for named reps with value, materials potential, chance of winning and product fit, flags such as framework value and confirm scope, a link to the public notice, and Approve and Reject buttons" loading="lazy" width="1440" height="900"><figcaption>The agent's proposals, each waiting for a person to approve or reject.</figcaption></figure>
     </div>`,
     slipledger: `<div class="case">
       <h3>What it does</h3>
@@ -1352,12 +1358,12 @@
         <li>Source available under the PolyForm Noncommercial licence.</li>
       </ul>
       <h3>Screenshots</h3>
-      <figure class="case-shot-wide"><img src="images/slip-ledger-overview.jpg" alt="Slip Ledger comparing NYC's January and May 2026 reports: 357 projects finishing later, 69 later with no reason given, a median slip of 133 days, a plain-English summary and a schedule chart" loading="lazy" width="1440" height="900"><figcaption>New York: January against May 2026.</figcaption></figure>
+      <figure class="case-shot-wide"><img src="images/slip-ledger-overview.jpg" srcset="images/slip-ledger-overview-480.webp 480w, images/slip-ledger-overview-800.webp 800w, images/slip-ledger-overview.webp 1440w" sizes="(max-width:900px) 100vw, 900px" alt="Slip Ledger comparing NYC's January and May 2026 reports: 357 projects finishing later, 69 later with no reason given, a median slip of 133 days, a plain-English summary and a schedule chart" loading="lazy" width="1440" height="900"><figcaption>New York: January against May 2026.</figcaption></figure>
       <div class="case-shots">
-        <figure><img src="images/slip-ledger-uk-mismatch.jpg" alt="The UK comparison of the 2024-25 and 2025-26 returns: 65 projects with a later end date, 12 where the narrative gives last year's date, a median slip of 467 days, and Land ISTAR selected in the change list and schedule chart" loading="lazy" width="1440" height="900"><figcaption>UK: projects where the narrative and the published end date disagree.</figcaption></figure>
-        <figure><img src="images/slip-ledger-mobile.jpg" alt="The New York impact summary and plain-English summary on a phone screen 375 pixels wide" loading="lazy" width="750" height="1624"><figcaption>The summary at 375px.</figcaption></figure>
+        <figure><img src="images/slip-ledger-uk-mismatch.jpg" srcset="images/slip-ledger-uk-mismatch-480.webp 480w, images/slip-ledger-uk-mismatch-800.webp 800w, images/slip-ledger-uk-mismatch.webp 1440w" sizes="(max-width:900px) 100vw, 900px" alt="The UK comparison of the 2024-25 and 2025-26 returns: 65 projects with a later end date, 12 where the narrative gives last year's date, a median slip of 467 days, and Land ISTAR selected in the change list and schedule chart" loading="lazy" width="1440" height="900"><figcaption>UK: projects where the narrative and the published end date disagree.</figcaption></figure>
+        <figure><img src="images/slip-ledger-mobile.jpg" srcset="images/slip-ledger-mobile-480.webp 480w, images/slip-ledger-mobile.webp 750w" sizes="(max-width:900px) 100vw, 900px" alt="The New York impact summary and plain-English summary on a phone screen 375 pixels wide" loading="lazy" width="750" height="1624"><figcaption>The summary at 375px.</figcaption></figure>
       </div>
-      <figure class="case-shot-wide case-shot-narrow"><img src="images/slip-ledger-mcp.jpg" alt="An MCP client calling the compare_uk_returns tool for the Ministry of Defence, which returns counts and, for each project, the published end dates before and after alongside the narrative sentence" loading="lazy" width="1108" height="1213"><figcaption>The MCP server answering a question about the UK returns.</figcaption></figure>
+      <figure class="case-shot-wide case-shot-narrow"><img src="images/slip-ledger-mcp.jpg" srcset="images/slip-ledger-mcp-480.webp 480w, images/slip-ledger-mcp-800.webp 800w, images/slip-ledger-mcp.webp 1108w" sizes="(max-width:900px) 100vw, 900px" alt="An MCP client calling the compare_uk_returns tool for the Ministry of Defence, which returns counts and, for each project, the published end dates before and after alongside the narrative sentence" loading="lazy" width="1108" height="1213"><figcaption>The MCP server answering a question about the UK returns.</figcaption></figure>
     </div>`,
     jobsdashboard: `<div class="case">
       <h3>The problem</h3>
@@ -1392,8 +1398,8 @@
       </ul>
       <h3>Screenshots</h3>
       <div class="case-shots">
-        <figure><img src="images/jobs-dashboard-desktop.jpg" alt="Desktop split view: matched roles on the left, the selected role on the right with the CV skills that match it" loading="lazy" width="1440" height="900"><figcaption>Split view on a wide screen, with the Games developer sample CV loaded.</figcaption></figure>
-        <figure><img src="images/jobs-dashboard-phone.jpg" alt="The same matched roles on a phone, each with apply, save and share buttons" loading="lazy" width="540" height="1168"><figcaption>The same list on a phone.</figcaption></figure>
+        <figure><img src="images/jobs-dashboard-desktop.jpg" srcset="images/jobs-dashboard-desktop-480.webp 480w, images/jobs-dashboard-desktop-800.webp 800w, images/jobs-dashboard-desktop.webp 1440w" sizes="(max-width:900px) 100vw, 900px" alt="Desktop split view: matched roles on the left, the selected role on the right with the CV skills that match it" loading="lazy" width="1440" height="900"><figcaption>Split view on a wide screen, with the Games developer sample CV loaded.</figcaption></figure>
+        <figure><img src="images/jobs-dashboard-phone.jpg" srcset="images/jobs-dashboard-phone-480.webp 480w, images/jobs-dashboard-phone.webp 540w" sizes="(max-width:900px) 100vw, 900px" alt="The same matched roles on a phone, each with apply, save and share buttons" loading="lazy" width="540" height="1168"><figcaption>The same list on a phone.</figcaption></figure>
       </div>
     </div>`
   };
