@@ -102,14 +102,6 @@
     });
   });
 
-  const items = gsap.utils.toArray('.section-head p, .feature, .card, .resume-item, .resume-skill-row');
-  gsap.set(items.filter(el => el.getBoundingClientRect().top > innerHeight * 0.9), { opacity: 0, y: 28 });
-  ScrollTrigger.batch(items, {
-    start: 'top 90%',
-    once: true,
-    onEnter: batch => gsap.to(batch, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.08, overwrite: true }),
-  });
-
   // content can grow after load (full work history, track reordering), so keep trigger positions fresh
   new ResizeObserver(() => ScrollTrigger.refresh()).observe(document.getElementById('main'));
 })();

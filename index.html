@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="images/favicon-180.png">
 
 <!-- script-src pins each inline script by sha256: run tools/csp-hashes.py after editing one -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-T5DEylFeRV99EQM5B0oBK6CuHR94KI+9jxPEybQilBc=' 'sha256-uE5OBGj0iQwlh7rUpURwoY7W6HuTV1fU36AiGfXa68w=' 'sha256-JcgImHdQUgk0HMIczUH8VbktgxINrhOSvxnB1nishTo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://img.youtube.com; font-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-T5DEylFeRV99EQM5B0oBK6CuHR94KI+9jxPEybQilBc=' 'sha256-uE5OBGj0iQwlh7rUpURwoY7W6HuTV1fU36AiGfXa68w=' 'sha256-I7Rk/xclBESoGFttUPf/GSq4wO6iFKOzpxi0Cyz875k='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://img.youtube.com; font-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
@@ -217,6 +217,8 @@
   #software .section-head h2{letter-spacing:-.01em;}
   #games .feature h3, #software .feature h3, .mood-games .modal-body h2, .mood-software .modal-body h2{font-variation-settings:"wdth" var(--sub-wdth);}
   #software .metrics b{color:var(--accent);}
+  :root[data-theme="dark"] #software .media img, :root[data-theme="dark"] .mood-software .modal-body img{filter:brightness(.86) contrast(1.04);}
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) #software .media img, :root:not([data-theme="light"]) .mood-software .modal-body img{filter:brightness(.86) contrast(1.04);} }
   .hero-name .word{display:block; overflow:hidden; padding-bottom:.12em; margin-bottom:-.12em;}
   .hero-name .ch{display:inline-block; will-change:transform;}
   @media (max-width:820px){
@@ -379,7 +381,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
   </div>
-  <nav class="menu-panel" id="menuPanel" aria-label="Main" hidden>
+  <nav class="menu-panel" id="menuPanel" aria-label="Main menu" hidden>
     <a href="#games" data-nav="games">Games</a>
     <a href="#software" data-nav="software">Software</a>
     <a href="#experience">Experience</a>
@@ -1076,7 +1078,7 @@
       links: [],
       videoId: "GpT5q4G0uug",
       extraVideos: [
-        { id: "uvVXt-9Gx9g", label: "Gameplay Trailer" }
+        { id: "uvVXt-9Gx9g", label: "Gameplay trailer" }
       ]
     },
     {
@@ -1094,7 +1096,7 @@
         "Application tracker with follow-up reminders and CSV export, share links to single roles, RSS feeds, and offline support as an installable app",
         "Automated test suite covering the scrapers and the matching logic"
       ],
-      links: [{ label: "Open the app", href: "https://jaygoneelz.github.io/jobs-dashboard/" }, { label: "Repository", href: "https://github.com/jaygoneelz/jobs-dashboard" }],
+      links: [{ label: "Live app", href: "https://jaygoneelz.github.io/jobs-dashboard/" }, { label: "Repository", href: "https://github.com/jaygoneelz/jobs-dashboard" }],
       code: [
         { label: "Daily pipeline runner", file: "run_all.py", href: "https://github.com/jaygoneelz/jobs-dashboard/blob/main/scrapers/run_all.py" },
         { label: "In-browser CV matching", file: "match.js", href: "https://github.com/jaygoneelz/jobs-dashboard/blob/main/docs/match.js" },
@@ -1119,7 +1121,7 @@
       ],
       links: [
         { label: "Live app", href: "https://jaygoneelz.github.io/slip-ledger/" },
-        { label: "Source code", href: "https://github.com/jaygoneelz/slip-ledger" },
+        { label: "Repository", href: "https://github.com/jaygoneelz/slip-ledger" },
         { label: "Example: a UK project comparison", href: "https://jaygoneelz.github.io/slip-ledger/?data=uk&from=202503&to=202603&item=MOD_0056_2122-Q3" }
       ]
     },
@@ -1140,7 +1142,7 @@
       ],
       links: [
         { label: "Live app", href: "https://jaygoneelz.github.io/market-atlas/" },
-        { label: "Source code", href: "https://github.com/jaygoneelz/market-atlas" },
+        { label: "Repository", href: "https://github.com/jaygoneelz/market-atlas" },
         { label: "Board memo (PDF)", href: "https://github.com/jaygoneelz/market-atlas/blob/main/docs/board-memo.pdf" }
       ],
       code: [
